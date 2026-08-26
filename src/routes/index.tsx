@@ -1,22 +1,33 @@
 import { createFileRoute } from "@tanstack/react-router";
-import heroTools from "@/assets/hero-tools.jpg";
+import heroTechnician from "@/assets/hero-technician.jpg";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import {
   Zap, Wrench, Wifi, Tv, WashingMachine, Refrigerator, Cpu, Snowflake,
   Hammer, Truck, Cog, Home, Grid3x3, ScrollText, Calculator, Layers,
-  Tent, Flame, Phone, Mail, MapPin, Facebook, Twitter, ArrowRight, CheckCircle2,
+  Tent, Flame, Phone, Mail, MapPin, ArrowRight, ShieldCheck, BadgeCheck,
+  Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "24texnikoi.gr — Οι πιο έμπειροι τεχνικοί, 24 ώρες" },
+      { title: "24texnikoi — Ελεγμένοι τεχνικοί, διαφανείς τιμές" },
       {
         name: "description",
         content:
-          "Βρες τον τεχνικό σου σε 2 βήματα. Ηλεκτρολόγοι, υδραυλικοί, ψυκτικοί και δεκάδες ειδικότητες, 365 ημέρες σε όλη την Ελλάδα.",
+          "Περιγράψτε την εργασία και λάβετε προσφορές από ελεγμένους τεχνικούς σε όλη την Ελλάδα. Διαφανείς τιμές, εγγύηση εργασίας, υποστήριξη 24/7.",
       },
-      { property: "og:title", content: "24texnikoi.gr — Οι πιο έμπειροι τεχνικοί" },
-      { property: "og:description", content: "365 ημέρες, 24 ώρες το 24ωρο, δίπλα σας σε όλη την Ελλάδα." },
+      { property: "og:title", content: "24texnikoi — Ελεγμένοι τεχνικοί, διαφανείς τιμές" },
+      {
+        property: "og:description",
+        content:
+          "Λάβετε προσφορές από ελεγμένους τεχνικούς σε λίγα λεπτά. Διαφάνεια, εγγύηση και υποστήριξη σε όλη την Ελλάδα.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -25,7 +36,7 @@ export const Route = createFileRoute("/")({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fjalla+One&family=Open+Sans:wght@400;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap&subset=greek,latin",
       },
     ],
   }),
@@ -33,202 +44,311 @@ export const Route = createFileRoute("/")({
 });
 
 const services = [
-  { icon: Zap, label: "Ηλεκτρολόγοι Αθήνα" },
-  { icon: Wrench, label: "Υδραυλικοί Αθήνα" },
-  { icon: Wifi, label: "Οπτικές Ίνες Αθήνα" },
-  { icon: Tv, label: "Επισκευή Τηλεόρασης TV" },
-  { icon: WashingMachine, label: "Επισκευή Πλυντηρίου Ρούχων" },
-  { icon: Refrigerator, label: "Επισκευή Ψυγείου Αθήνα" },
+  { icon: Zap, label: "Ηλεκτρολόγοι" },
+  { icon: Wrench, label: "Υδραυλικοί" },
+  { icon: Wifi, label: "Οπτικές ίνες" },
+  { icon: Tv, label: "Επισκευή τηλεόρασης" },
+  { icon: WashingMachine, label: "Πλυντήρια ρούχων" },
+  { icon: Refrigerator, label: "Ψυγεία" },
   { icon: Cpu, label: "Ηλεκτρονικά" },
-  { icon: Snowflake, label: "Ψυκτικός — Οικιακές Συσκευές" },
+  { icon: Snowflake, label: "Ψυκτικοί & κλιματισμός" },
   { icon: Hammer, label: "Μερεμέτια" },
-  { icon: Truck, label: "Μετακομίσεις — Μεταφορές" },
-  { icon: Cog, label: "Μηχανικός — Μηχανολόγος" },
+  { icon: Truck, label: "Μετακομίσεις" },
+  { icon: Cog, label: "Μηχανολόγοι" },
   { icon: Home, label: "Μονώσεις" },
-  { icon: Grid3x3, label: "Πατωματζήδες — Πλακάκια" },
+  { icon: Grid3x3, label: "Πατώματα & πλακάκια" },
   { icon: ScrollText, label: "Ρολά" },
-  { icon: Calculator, label: "Ταμειακές Μηχανές" },
+  { icon: Calculator, label: "Ταμειακές μηχανές" },
   { icon: Layers, label: "Ταπετσαρίες" },
   { icon: Tent, label: "Τέντες" },
   { icon: Flame, label: "Τζάκια" },
-  { icon: Flame, label: "Φυσικό Αέριο" },
+  { icon: Flame, label: "Φυσικό αέριο" },
+];
+
+const stats = [
+  { value: "18′", label: "μέση απόκριση" },
+  { value: "41.000+", label: "ολοκληρωμένες εργασίες" },
+  { value: "4,8/5", label: "μέση βαθμολογία" },
+  { value: "365", label: "ημέρες κάλυψης" },
+];
+
+const steps = [
+  {
+    icon: MessageSquareQuote,
+    title: "Περιγράφετε την εργασία",
+    body: "Δύο πεδία, καμία εγγραφή. Πείτε μας τι χρειάζεστε και σε ποια περιοχή.",
+  },
+  {
+    icon: Search,
+    title: "Λαμβάνετε προσφορές",
+    body: "Ελεγμένοι τεχνικοί της περιοχής σας απαντούν με σαφή τιμή και χρόνο.",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Επιλέγετε με σιγουριά",
+    body: "Συγκρίνετε αξιολογήσεις, κλείνετε ραντεβού και η εργασία καλύπτεται από εγγύηση.",
+  },
+];
+
+const guarantees = [
+  {
+    icon: ShieldCheck,
+    title: "Ελεγμένοι επαγγελματίες",
+    body: "Κάθε τεχνικός περνά έλεγχο στοιχείων, άδειας και προϋπηρεσίας πριν δεχθεί την πρώτη εργασία.",
+  },
+  {
+    icon: Receipt,
+    title: "Διαφανείς τιμές",
+    body: "Η προσφορά που βλέπετε είναι η τιμή που πληρώνετε. Καμία χρέωση-έκπληξη, νόμιμη απόδειξη πάντα.",
+  },
+  {
+    icon: Sparkles,
+    title: "Εγγύηση εργασίας",
+    body: "Αν κάτι δεν πάει καλά μέσα σε 6 μήνες, στέλνουμε ξανά τεχνικό χωρίς επιπλέον κόστος.",
+  },
+  {
+    icon: Clock,
+    title: "Άνθρωποι, όχι ρομπότ",
+    body: "Η ομάδα υποστήριξης απαντά 24 ώρες το 24ωρο και παρακολουθεί την εργασία μέχρι το τέλος.",
+  },
 ];
 
 const testimonials = [
-  { name: "Χρύσα Π.", location: "Αθήνα", text: "Γρήγοροι στην εξυπηρέτηση, έμπειροι ο τεχνικός που με επισκέφθηκε. Και όλα σε 3 βήματα online!" },
-  { name: "Μανώλης Σ.", location: "Θεσσαλονίκη", text: "Ευτυχώς βρήκα τεχνικό εύκολα και οικονομικά. Πήρα 3 προσφορές και διάλεξα τον καλύτερο." },
-  { name: "Αγγελική Χ.", location: "Περιστέρι", text: "Μου χάλασε το πλυντήριο. Οι τεχνικοί στη γειτονιά μου έλεγαν ότι δεν φτιάχνεται. Όμως το έφτιαξε ο τεχνικός σας!" },
-  { name: "Αλέξανδρος Κ.", location: "Λάρισα", text: "Η πιο γρήγορη και οικονομική υπηρεσία ever! Εμπιστευθείτε την, οι άνθρωποι εξυπηρετούν άμεσα." },
-  { name: "Ευγενία Α.", location: "Χανιά", text: "Είχα ένα δύσκολο πρόβλημα στον καυστήρα και το έλυσε ο τεχνικός σας γρήγορα και με λίγα χρήματα." },
-  { name: "Μιχάλης Π.", location: "Υδραυλικός", text: "Έχω αναλάβει αρκετές εργασίες από το σύστημά σας. Εύκολο, γρήγορο και δίκαιο." },
+  { name: "Χρύσα Π.", location: "Αθήνα", text: "Έστειλα το αίτημα το βράδυ και το πρωί είχα τρεις προσφορές. Ο τεχνικός ήρθε στην ώρα του και εξήγησε τα πάντα." },
+  { name: "Μανώλης Σ.", location: "Θεσσαλονίκη", text: "Αυτό που εκτίμησα ήταν η διαφάνεια: η τιμή που συμφωνήσαμε ήταν ακριβώς αυτή που πλήρωσα." },
+  { name: "Αγγελική Χ.", location: "Περιστέρι", text: "Μου είχαν πει ότι το πλυντήριο δεν φτιάχνεται. Ο τεχνικός που ήρθε το επισκεύασε την ίδια μέρα." },
+  { name: "Αλέξανδρος Κ.", location: "Λάρισα", text: "Καθαρή διαδικασία, χωρίς τηλεφωνήματα και πιέσεις. Διάλεξα εγώ ποιον θα εμπιστευτώ." },
+  { name: "Ευγενία Α.", location: "Χανιά", text: "Πρόβλημα στον καυστήρα μέσα στον χειμώνα. Απάντησαν σε λίγα λεπτά και λύθηκε αυθημερόν." },
+  { name: "Μιχάλης Π.", location: "Υδραυλικός, Πάτρα", text: "Ως τεχνικός, παίρνω σοβαρά αιτήματα και πληρώνομαι στην ώρα μου. Απλό και δίκαιο." },
 ];
+
+const faqs = [
+  {
+    q: "Πόσο κοστίζει η υπηρεσία;",
+    a: "Η αποστολή αιτήματος και η λήψη προσφορών είναι εντελώς δωρεάν. Πληρώνετε μόνο τον τεχνικό που θα επιλέξετε, στην τιμή που έχει συμφωνηθεί εκ των προτέρων.",
+  },
+  {
+    q: "Σε πόση ώρα θα λάβω απάντηση;",
+    a: "Η μέση απόκριση είναι κάτω από 20 λεπτά. Για επείγοντα περιστατικά (διαρροή, βλάβη ρεύματος, θέρμανση) προτεραιοποιούμε τεχνικούς που είναι διαθέσιμοι άμεσα.",
+  },
+  {
+    q: "Ποιες περιοχές καλύπτετε;",
+    a: "Καλύπτουμε όλη την Ελλάδα, με τη μεγαλύτερη πυκνότητα τεχνικών σε Αθήνα, Θεσσαλονίκη, Πάτρα, Λάρισα και Ηράκλειο.",
+  },
+  {
+    q: "Τι ισχύει αν δεν μείνω ικανοποιημένος;",
+    a: "Κάθε εργασία καλύπτεται από εγγύηση 6 μηνών. Επικοινωνείτε μαζί μας και αναλαμβάνουμε την επανόρθωση χωρίς επιπλέον χρέωση για εσάς.",
+  },
+];
+
+function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
+  const text = tone === "light" ? "text-ink" : "text-ink-foreground";
+  return (
+    <a href="#top" className={`flex items-center gap-2.5 ${text}`}>
+      <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground">
+        <Wrench className="h-4.5 w-4.5" strokeWidth={2.2} />
+      </span>
+      <span className="font-display text-lg font-semibold tracking-tight">
+        24<span className="text-primary">texnikoi</span>
+      </span>
+    </a>
+  );
+}
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* NAV */}
-      <header className="absolute inset-x-0 top-0 z-20">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="#" className="flex items-center gap-3 text-dark-foreground">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-yellow font-display text-sm text-dark">
-              24h
-            </span>
-            <span className="hidden sm:block">
-              <span className="block font-display text-2xl leading-none tracking-wide text-white">
-                <span className="text-brand-red">210</span> <span className="text-white">365</span>{" "}
-                <span className="text-primary">24 24</span>
-              </span>
-              <span className="block font-display text-sm tracking-[0.3em] text-white/90">ΤΕΧΝΙΚΟΙ</span>
-            </span>
-          </a>
-          <nav className="hidden gap-8 text-sm font-semibold uppercase tracking-wider text-white lg:flex">
-            <a href="#" className="hover:text-brand-yellow">Αρχή</a>
-            <a href="#services" className="hover:text-brand-yellow">Υπηρεσίες</a>
-            <a href="#offer" className="hover:text-brand-yellow">Πάρτε προσφορά</a>
-            <a href="#join" className="hover:text-brand-yellow">Σύνδεση/Εγγραφή</a>
-            <a href="#contact" className="hover:text-brand-yellow">Επικοινωνία</a>
+    <div id="top" className="min-h-screen bg-background text-foreground">
+      {/* HEADER */}
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <Logo />
+          <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground lg:flex">
+            <a href="#how" className="transition hover:text-foreground">Πώς λειτουργεί</a>
+            <a href="#services" className="transition hover:text-foreground">Υπηρεσίες</a>
+            <a href="#trust" className="transition hover:text-foreground">Η εγγύησή μας</a>
+            <a href="#faq" className="transition hover:text-foreground">Ερωτήσεις</a>
           </nav>
+          <div className="flex items-center gap-3">
+            <a href="tel:+302103652424" className="hidden text-sm font-medium text-muted-foreground transition hover:text-foreground sm:block">
+              210 365 24 24
+            </a>
+            <a
+              href="#request"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+            >
+              Ζήτησε τεχνικό
+            </a>
+          </div>
         </div>
       </header>
 
       {/* HERO */}
-      <section
-        className="relative flex min-h-[92vh] items-center justify-center overflow-hidden"
-        style={{ backgroundImage: `url(${heroTools})`, backgroundSize: "cover", backgroundPosition: "center" }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/70" />
-        <div className="relative z-10 mx-auto max-w-4xl px-6 py-24 text-center text-white">
-          <h1 className="font-display text-5xl leading-tight sm:text-6xl md:text-7xl">
-            Οι πιο έμπειροι τεχνικοί
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/90 sm:text-xl">
-            365 ημέρες, 24 ώρες το 24ωρο, δίπλα σας σε όλη την Ελλάδα.
-          </p>
+      <section id="request" className="bg-ink text-ink-foreground">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-ink-foreground/80">
+              <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+              Ελεγμένοι τεχνικοί σε όλη την Ελλάδα
+            </span>
+            <h1 className="mt-6 font-display text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
+              Ο σωστός τεχνικός,
+              <br />
+              χωρίς ρίσκο και χωρίς εκπλήξεις.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-foreground/70">
+              Περιγράψτε την εργασία σας και λάβετε συγκρίσιμες προσφορές από επαγγελματίες
+              που έχουμε ελέγξει έναν προς έναν. Εσείς αποφασίζετε ήρεμα.
+            </p>
+
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="mt-9 grid gap-3 rounded-2xl border border-white/10 bg-surface p-3 sm:grid-cols-[1fr_1fr_auto]"
+            >
+              <input
+                type="text"
+                aria-label="Τι εργασία χρειάζεστε"
+                placeholder="Τι εργασία χρειάζεστε;"
+                className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+              />
+              <input
+                type="text"
+                aria-label="Περιοχή"
+                placeholder="Σε ποια περιοχή;"
+                className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-semibold text-primary-foreground transition hover:opacity-90"
+              >
+                Προσφορές <ArrowRight className="h-4 w-4" />
+              </button>
+            </form>
+
+            <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-sm text-ink-foreground/65">
+              {["Δωρεάν προσφορές", "Καμία εγγραφή", "Εγγύηση 6 μηνών", "Υποστήριξη 24/7"].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <BadgeCheck className="h-4 w-4 text-primary" /> {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="relative">
+            <div className="overflow-hidden rounded-3xl border border-white/10">
+              <img
+                src={heroTechnician}
+                alt="Επαγγελματίας τεχνικός σε συνεργείο, έτοιμος για εργασία"
+                width={1200}
+                height={1408}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-6 left-6 right-6 rounded-2xl border border-white/10 bg-surface/95 p-5 backdrop-blur sm:right-auto sm:w-72">
+              <div className="flex items-center gap-1 text-primary">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-current" />
+                ))}
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-ink-foreground/80">
+                «Τρεις προσφορές μέσα σε 20 λεπτά και καμία κρυφή χρέωση.»
+              </p>
+              <p className="mt-2 text-xs text-ink-foreground/55">Χρύσα Π. — Αθήνα</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* SEARCH */}
-      <section id="offer" className="bg-dark py-16 text-dark-foreground">
-        <div className="mx-auto max-w-5xl px-6 text-center">
-          <h2 className="font-display text-4xl sm:text-5xl">Βρες τον τεχνικό σου σε 2 βήματα!</h2>
-          <p className="mt-3 text-lg text-white/70">Πάρε προσφορές μέσα σε λίγα λεπτά!</p>
-
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="mx-auto mt-10 grid gap-3 rounded-lg bg-black/30 p-4 sm:grid-cols-[1fr_1fr_auto]"
-          >
-            <input
-              type="text"
-              placeholder="Τι εργασία;"
-              className="h-12 rounded-md border border-white/10 bg-white/5 px-4 text-white placeholder:text-white/50 focus:border-primary focus:outline-none"
-            />
-            <input
-              type="text"
-              placeholder="Σε ποια περιοχή;"
-              className="h-12 rounded-md border border-white/10 bg-white/5 px-4 text-white placeholder:text-white/50 focus:border-primary focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-8 font-semibold uppercase tracking-wider text-primary-foreground transition hover:opacity-90"
-            >
-              Έναρξη <ArrowRight className="h-4 w-4" />
-            </button>
-          </form>
+      {/* TRUST BAR */}
+      <section className="border-b border-border bg-card">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-6 py-12 md:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="text-center">
+              <div className="font-display text-3xl text-foreground sm:text-4xl">{s.value}</div>
+              <div className="mt-1 text-sm text-muted-foreground">{s.label}</div>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* JOIN */}
-      <section id="join" className="bg-secondary py-20">
-        <div className="mx-auto max-w-5xl px-6 text-center">
-          <h2 className="font-display text-3xl sm:text-4xl">
-            Γίνε μέλος της κοινότητας τεχνικών 24texnikoi.gr
-          </h2>
-          <p className="mt-3 text-lg text-muted-foreground">
-            Χωρίς συνδρομές. Χωρίς κόπο. Εύκολα, γρήγορα, απλά.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 rounded-md bg-primary px-8 py-3 font-semibold uppercase tracking-wider text-primary-foreground transition hover:opacity-90"
-            >
-              <CheckCircle2 className="h-4 w-4" /> Θέλω τεχνικό
-            </a>
-            <span className="text-muted-foreground">ή</span>
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 rounded-md bg-brand-red px-8 py-3 font-semibold uppercase tracking-wider text-white transition hover:opacity-90"
-            >
-              <Wrench className="h-4 w-4" /> Είμαι τεχνικός
-            </a>
+      {/* HOW IT WORKS */}
+      <section id="how" className="py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Πώς λειτουργεί</p>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl">Τρία βήματα, καμία αβεβαιότητα</h2>
+          </div>
+
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <div
+                key={s.title}
+                className="rounded-2xl border border-border bg-card p-8 transition hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent text-primary">
+                    <s.icon className="h-5 w-5" strokeWidth={1.8} />
+                  </span>
+                  <span className="font-display text-4xl text-border">0{i + 1}</span>
+                </div>
+                <h3 className="mt-6 text-lg">{s.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* SERVICES */}
-      <section id="services" className="py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="text-center">
-            <h2 className="font-display text-4xl sm:text-5xl">Οι Υπηρεσίες που καλύπτουμε</h2>
-            <p className="mt-3 text-lg text-muted-foreground">
-              Ανακαλύψτε τις ειδικότητες των τεχνικών μας
+      <section id="services" className="border-y border-border bg-secondary py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Ειδικότητες</p>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl">Οι υπηρεσίες που καλύπτουμε</h2>
+            <p className="mt-4 text-muted-foreground">
+              Από μια απλή επισκευή μέχρι μια πλήρη εγκατάσταση — βρίσκουμε τον κατάλληλο
+              επαγγελματία για κάθε εργασία.
             </p>
           </div>
 
-          <div className="mt-16 grid grid-cols-2 gap-y-14 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {services.map(({ icon: Icon, label }) => (
               <a
                 key={label}
-                href="#"
-                className="group flex flex-col items-center px-4 text-center"
+                href="#request"
+                className="group flex items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 transition hover:border-primary/40 hover:shadow-md"
               >
-                <div className="grid h-20 w-20 place-items-center rounded-full border border-border text-foreground transition group-hover:border-primary group-hover:text-primary">
-                  <Icon strokeWidth={1.4} className="h-9 w-9" />
-                </div>
-                <span className="mt-4 text-sm font-semibold uppercase tracking-wider text-foreground/80 group-hover:text-primary">
-                  {label}
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+                  <Icon className="h-5 w-5" strokeWidth={1.7} />
                 </span>
+                <span className="text-sm font-medium leading-snug text-foreground">{label}</span>
               </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* REGISTER CARDS */}
-      <section className="bg-secondary py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="text-center">
-            <h2 className="font-display text-4xl sm:text-5xl">Εγγραφείτε στο σύστημά μας</h2>
-            <p className="mt-3 text-lg text-muted-foreground">
-              Επιλέξτε το είδος εγγραφής που επιθυμείτε
+      {/* TRUST / GUARANTEE */}
+      <section id="trust" className="py-24">
+        <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Η εγγύησή μας</p>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl">
+              Η εμπιστοσύνη δεν υπόσχεται. Αποδεικνύεται.
+            </h2>
+            <p className="mt-5 leading-relaxed text-muted-foreground">
+              Δεν είμαστε ένας κατάλογος τηλεφώνων. Ελέγχουμε κάθε τεχνικό, καταγράφουμε κάθε
+              συμφωνία και στεκόμαστε δίπλα σας μέχρι η εργασία να ολοκληρωθεί σωστά.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { title: "Θέλω τεχνικό", body: "Χρειάζομαι προσφορές για μια εργασία που θέλω να αναθέσω.", cta: "Έναρξη", color: "primary" as const },
-              { title: "Είμαι τεχνικός", body: "Επιθυμώ να αναλάβω εργασίες που θα μου αναθέσουν.", cta: "Έναρξη", color: "primary" as const },
-              { title: "Θέλω διαφήμιση", body: "Επιθυμώ να διαφημιστώ στην ιστοσελίδα 24texnikoi.gr", cta: "Επικοινωνία", color: "dark" as const },
-              { title: "Θέλω να ρωτήσω", body: "Έχετε οποιαδήποτε απορία για τις παρεχόμενες υπηρεσίες;", cta: "Επικοινωνία", color: "dark" as const },
-            ].map((c) => (
-              <div
-                key={c.title}
-                className="flex flex-col items-center rounded-lg border border-border bg-card p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                <h3 className="font-display text-xl uppercase tracking-wider text-foreground">
-                  {c.title}
-                </h3>
-                <p className="mt-4 flex-1 text-sm text-muted-foreground">{c.body}</p>
-                <a
-                  href="#"
-                  className={
-                    "mt-6 inline-flex items-center gap-2 rounded-md px-6 py-2.5 text-sm font-semibold uppercase tracking-wider transition hover:opacity-90 " +
-                    (c.color === "primary"
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-dark text-dark-foreground")
-                  }
-                >
-                  {c.cta}
-                </a>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {guarantees.map((g) => (
+              <div key={g.title} className="rounded-2xl border border-border bg-card p-7">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent text-primary">
+                  <g.icon className="h-5 w-5" strokeWidth={1.8} />
+                </span>
+                <h3 className="mt-5 text-base">{g.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{g.body}</p>
               </div>
             ))}
           </div>
@@ -236,73 +356,112 @@ function Index() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="text-center">
-            <h2 className="font-display text-4xl sm:text-5xl">Είπαν για εμάς</h2>
-            <p className="mt-3 text-lg text-muted-foreground">
-              Τι λένε για εμάς πελάτες &amp; τεχνικοί που μας εμπιστεύθηκαν
-            </p>
+      <section className="border-y border-border bg-secondary py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Είπαν για εμάς</p>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl">Πελάτες και τεχνικοί</h2>
           </div>
 
-          <div className="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((t) => (
-              <figure key={t.name} className="flex gap-5">
-                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-primary/10 font-display text-lg text-primary">
-                  {t.name.charAt(0)}
+              <figure key={t.name} className="flex h-full flex-col rounded-2xl border border-border bg-card p-7">
+                <div className="flex gap-1 text-primary">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-current" />
+                  ))}
                 </div>
-                <div>
-                  <blockquote className="text-foreground/90">{t.text}</blockquote>
-                  <figcaption className="mt-3">
-                    <div className="font-display uppercase tracking-wider text-foreground">
-                      {t.name}
-                    </div>
-                    <div className="text-sm text-muted-foreground">{t.location}</div>
-                  </figcaption>
-                </div>
+                <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-foreground/85">
+                  {t.text}
+                </blockquote>
+                <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-5">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-accent font-display text-sm text-primary">
+                    {t.name.charAt(0)}
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold text-foreground">{t.name}</span>
+                    <span className="block text-xs text-muted-foreground">{t.location}</span>
+                  </span>
+                </figcaption>
               </figure>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CONTACT / FOOTER */}
-      <footer id="contact" className="bg-dark text-dark-foreground">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-3">
+      {/* FOR TECHNICIANS */}
+      <section className="bg-ink py-20 text-ink-foreground">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-6 md:flex-row md:items-center">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-3xl sm:text-4xl">Είστε τεχνικός;</h2>
+            <p className="mt-4 leading-relaxed text-ink-foreground/70">
+              Χωρίς συνδρομές και χωρίς δεσμεύσεις. Λαμβάνετε μόνο αιτήματα της ειδικότητας
+              και της περιοχής σας, με πελάτες που ξέρουν ήδη τι θέλουν.
+            </p>
+          </div>
+          <a
+            href="#request"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition hover:opacity-90"
+          >
+            Γίνε συνεργάτης <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-24">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <div className="font-display text-3xl tracking-wide text-white">
-              <span className="text-brand-red">210</span> <span>365</span>{" "}
-              <span className="text-primary">24 24</span>
-            </div>
-            <div className="mt-1 font-display text-sm tracking-[0.35em] text-white/70">
-              24 ΩΡΕΣ · ΤΕΧΝΙΚΟΙ
-            </div>
-            <p className="mt-6 max-w-xs text-sm text-white/70">
-              Οι πιο έμπειροι τεχνικοί, 365 ημέρες, 24 ώρες το 24ωρο, δίπλα σας σε όλη την Ελλάδα.
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Ερωτήσεις</p>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl">Συχνές ερωτήσεις</h2>
+            <p className="mt-4 text-muted-foreground">
+              Δεν βρίσκετε αυτό που ψάχνετε; Καλέστε μας στο 210 365 24 24.
+            </p>
+          </div>
+          <Accordion type="single" collapsible className="w-full">
+            {faqs.map((f) => (
+              <AccordionItem key={f.q} value={f.q}>
+                <AccordionTrigger className="text-left text-base font-medium">{f.q}</AccordionTrigger>
+                <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                  {f.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-border bg-card">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-[1.3fr_1fr_1fr]">
+          <div>
+            <Logo />
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              Συνδέουμε νοικοκυριά και επιχειρήσεις με ελεγμένους τεχνικούς σε όλη την Ελλάδα,
+              365 ημέρες τον χρόνο.
             </p>
           </div>
           <div>
-            <h4 className="font-display text-lg uppercase tracking-wider text-white">Επικοινωνία</h4>
-            <ul className="mt-4 space-y-3 text-sm text-white/80">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">Επικοινωνία</h3>
+            <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-primary" /> 210 365 24 24</li>
               <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-primary" /> info@24texnikoi.gr</li>
               <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-primary" /> Αθήνα, Ελλάδα</li>
             </ul>
           </div>
           <div>
-            <h4 className="font-display text-lg uppercase tracking-wider text-white">Ακολουθήστε μας</h4>
-            <div className="mt-4 flex gap-3">
-              <a href="#" aria-label="Facebook" className="grid h-10 w-10 place-items-center rounded-md bg-white/5 text-white transition hover:bg-primary">
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a href="#" aria-label="Twitter" className="grid h-10 w-10 place-items-center rounded-md bg-white/5 text-white transition hover:bg-primary">
-                <Twitter className="h-5 w-5" />
-              </a>
-            </div>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">Δημοφιλή</h3>
+            <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+              {services.slice(0, 5).map((s) => (
+                <li key={s.label}>
+                  <a href="#services" className="transition hover:text-primary">{s.label}</a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-        <div className="border-t border-white/10 py-5 text-center text-xs text-white/50">
-          © {new Date().getFullYear()} 24texnikoi.gr — Όλα τα δικαιώματα κατοχυρωμένα.
+        <div className="border-t border-border py-6 text-center text-xs text-muted-foreground">
+          © {new Date().getFullYear()} 24texnikoi — Όλα τα δικαιώματα κατοχυρωμένα.
         </div>
       </footer>
     </div>
