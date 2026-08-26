@@ -25,7 +25,7 @@ jobs:
       - name: Build Project
         run: npm run build
 
-     - name: Sync Files to Hostinger FTP
+      - name: Sync Files to Hostinger FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
