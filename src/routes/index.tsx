@@ -234,14 +234,34 @@ function Index() {
               onSubmit={(e) => e.preventDefault()}
               className="mt-9 grid gap-3 rounded-2xl border border-white/10 bg-surface p-3 sm:grid-cols-[1fr_1fr_auto]"
             >
+              <div className="relative">
+                {service ? (
+                  <div className="flex h-12 items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 px-4 text-ink-foreground">
+                    <span className="flex-1 truncate text-sm font-medium">{service}</span>
+                    <button
+                      type="button"
+                      onClick={clearService}
+                      aria-label="Αφαίρεση επιλεγμένης υπηρεσίας"
+                      className="rounded p-0.5 text-ink-foreground/70 transition hover:bg-primary/20 hover:text-ink-foreground"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ) : (
+                  <input
+                    type="text"
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                    aria-label="Τι εργασία χρειάζεστε"
+                    placeholder="Τι εργασία χρειάζεστε;"
+                    className="h-12 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+                  />
+                )}
+              </div>
               <input
                 type="text"
-                aria-label="Τι εργασία χρειάζεστε"
-                placeholder="Τι εργασία χρειάζεστε;"
-                className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
-              />
-              <input
-                type="text"
+                value={area}
+                onChange={(e) => setArea(e.target.value)}
                 aria-label="Περιοχή"
                 placeholder="Σε ποια περιοχή;"
                 className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
