@@ -213,7 +213,6 @@ function Index() {
             </a>
             <Link
               to="/prosfores"
-              search={{}}
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
             >
               Ζήτησε τεχνικό
