@@ -149,7 +149,7 @@ function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
         <Wrench className="h-4.5 w-4.5" strokeWidth={2.2} />
       </span>
       <span className="font-display text-lg font-semibold tracking-tight">
-        24<span className="text-primary">texnikoi</span>
+        24<span className="text-primary">oresmastoremata</span>
       </span>
     </a>
   );
