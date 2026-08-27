@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import heroTechnician from "@/assets/hero-technician.jpg";
 import {
   Accordion,
@@ -155,6 +155,18 @@ function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
 function Index() {
   const [service, setService] = useState<string>("");
   const [area, setArea] = useState<string>("");
+  const serviceRef = useRef<HTMLTextAreaElement>(null);
+
+  const resizeService = () => {
+    const el = serviceRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  };
+
+  useEffect(() => {
+    resizeService();
+  }, [service]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -232,8 +244,8 @@ function Index() {
             >
               <div className="relative">
                 {service ? (
-                  <div className="flex h-12 items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 px-4 text-ink-foreground">
-                    <span className="flex-1 truncate text-sm font-medium">{service}</span>
+                  <div className="flex min-h-12 items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 px-4 py-2 text-ink-foreground">
+                    <span className="flex-1 whitespace-normal break-words text-sm font-medium">{service}</span>
                     <button
                       type="button"
                       onClick={clearService}
@@ -244,13 +256,14 @@ function Index() {
                     </button>
                   </div>
                 ) : (
-                  <input
-                    type="text"
+                  <textarea
+                    ref={serviceRef}
+                    rows={1}
                     value={service}
                     onChange={(e) => setService(e.target.value)}
                     aria-label="Είδος εργασίας"
                     placeholder="Ποιο είδος εργασίας χρειάζεστε;"
-                    className="h-14 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-base text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+                    className="min-h-14 w-full resize-none overflow-hidden rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-base text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
                   />
                 )}
               </div>
