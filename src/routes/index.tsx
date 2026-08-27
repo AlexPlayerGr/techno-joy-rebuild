@@ -450,7 +450,7 @@ function Index() {
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl sm:text-4xl">Είστε τεχνικός;</h2>
             <p className="mt-4 leading-relaxed text-ink-foreground/70">
-              Χωρίς συνδρομές και χωρίς δεσμεύσεις. Λαμβάνετε μόνο αιτήματα της ειδικότητας
+              Γίνετε μέλος μια εταιρεία που σέβεται τα προσόντα σας . Λαμβάνετε μόνο αιτήματα της ειδικότητας
               και της περιοχής σας, με πελάτες που ξέρουν ήδη τι θέλουν.
             </p>
           </div>
@@ -493,7 +493,7 @@ function Index() {
             <Logo />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Συνδέουμε νοικοκυριά και επιχειρήσεις με ελεγμένους τεχνικούς σε όλη την Αττική,
-              365 ημέρες τον χρόνο.
+              365 ημέρες τον χρόνο, 24 ώρες το 24ωρο.
             </p>
           </div>
           <div>
