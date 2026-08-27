@@ -3,10 +3,6 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, BadgeCheck, Phone, Wrench } from "lucide-react";
 
 export const Route = createFileRoute("/prosfores")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    service: typeof search.service === "string" && search.service ? search.service : undefined,
-    area: typeof search.area === "string" && search.area ? search.area : undefined,
-  }),
   head: () => ({
     meta: [
       { title: "Προσφορές — 24oresmastoremata" },
