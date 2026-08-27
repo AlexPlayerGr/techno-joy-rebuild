@@ -47,22 +47,12 @@ export const Route = createFileRoute("/")({
 const services = [
   { icon: Zap, label: "Ηλεκτρολόγοι" },
   { icon: Wrench, label: "Υδραυλικοί" },
-  { icon: Wifi, label: "Οπτικές ίνες" },
-  { icon: Tv, label: "Επισκευή τηλεόρασης" },
-  { icon: WashingMachine, label: "Πλυντήρια ρούχων" },
-  { icon: Refrigerator, label: "Ψυγεία" },
   { icon: Cpu, label: "Ηλεκτρονικά" },
-  { icon: Snowflake, label: "Ψυκτικοί & κλιματισμός" },
   { icon: Hammer, label: "Μερεμέτια" },
-  { icon: Truck, label: "Μετακομίσεις" },
   { icon: Cog, label: "Μηχανολόγοι" },
   { icon: Home, label: "Μονώσεις" },
   { icon: Grid3x3, label: "Πατώματα & πλακάκια" },
   { icon: ScrollText, label: "Ρολά" },
-  { icon: Calculator, label: "Ταμειακές μηχανές" },
-  { icon: Layers, label: "Ταπετσαρίες" },
-  { icon: Tent, label: "Τέντες" },
-  { icon: Flame, label: "Τζάκια" },
   { icon: Flame, label: "Φυσικό αέριο" },
 ];
 
