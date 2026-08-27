@@ -155,6 +155,18 @@ function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
 function Index() {
   const [service, setService] = useState<string>("");
   const [area, setArea] = useState<string>("");
+  const serviceRef = useRef<HTMLTextAreaElement>(null);
+
+  const resizeService = () => {
+    const el = serviceRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  };
+
+  useEffect(() => {
+    resizeService();
+  }, [service]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
