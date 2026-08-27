@@ -192,14 +192,14 @@ function Index() {
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Logo />
-          <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground lg:flex">
+          <nav className="hidden flex-1 items-center justify-center gap-8 text-sm font-medium text-muted-foreground lg:flex">
             <a href="#how" className="whitespace-nowrap transition hover:text-foreground">Πώς λειτουργεί</a>
             <a href="#services" className="whitespace-nowrap transition hover:text-foreground">Υπηρεσίες</a>
             <a href="#trust" className="whitespace-nowrap transition hover:text-foreground">Εγγύηση</a>
             <a href="#faq" className="whitespace-nowrap transition hover:text-foreground">Ερωτήσεις</a>
           </nav>
           <div className="flex items-center gap-3">
-            <a href="tel:6934019617" className="hidden text-sm font-medium text-muted-foreground transition hover:text-foreground sm:block">
+            <a href="tel:6934019617" className="hidden text-base font-semibold text-foreground transition hover:text-primary sm:block">
               6934019617
             </a>
             <a
