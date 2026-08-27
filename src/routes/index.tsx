@@ -248,8 +248,8 @@ function Index() {
                     type="text"
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    aria-label="Τι εργασία χρειάζεστε"
-                    placeholder="Τι εργασία χρειάζεστε;"
+                    aria-label="Είδος εργασίας"
+                    placeholder="Ποιο είδος εργασίας χρειάζεστε;"
                     className="h-12 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
                   />
                 )}
@@ -259,7 +259,7 @@ function Index() {
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
                 aria-label="Περιοχή"
-                placeholder="Σε ποια περιοχή;"
+                placeholder="Περιοχή;"
                 className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
               />
               <button
