@@ -225,7 +225,7 @@ function Index() {
             </form>
 
             <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-sm text-ink-foreground/65">
-              {["Δωρεάν προσφορές", "Καμία εγγραφή", "Εγγύηση 6 μηνών", "Υποστήριξη 24/7"].map((t) => (
+              {["Δωρεάν προσφορές", "Καμία εγγραφή", "Άμεση διάθεση εξιδικευμένων τεχνικών", "Υποστήριξη 24/7"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <BadgeCheck className="h-4 w-4 text-primary" /> {t}
                 </li>
