@@ -333,7 +333,7 @@ function Index() {
       <section id="how" className="py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Πώς λειτουργεί</p>
+            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">Πώς λειτουργεί</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">Τρία βήματα, καμία αβεβαιότητα</h2>
           </div>
 
@@ -361,7 +361,7 @@ function Index() {
       <section id="services" className="border-y border-border bg-secondary py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Ειδικότητες</p>
+            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">Ειδικότητες</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">Οι υπηρεσίες που καλύπτουμε</h2>
             <p className="mt-4 text-muted-foreground">
               Από μια απλή επισκευή μέχρι μια πλήρη εγκατάσταση — βρίσκουμε τον κατάλληλο
@@ -399,7 +399,7 @@ function Index() {
       <section id="trust" className="py-24">
         <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Η εγγύησή μας</p>
+            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">Η εγγύησή μας</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">
               Η εμπιστοσύνη δεν υπόσχεται. Αποδεικνύεται.
             </h2>
@@ -427,7 +427,7 @@ function Index() {
       <section className="border-y border-border bg-secondary py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Είπαν για εμάς</p>
+            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">Είπαν για εμάς</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">Πελάτες και τεχνικοί</h2>
           </div>
 
@@ -480,7 +480,7 @@ function Index() {
       <section id="faq" className="py-24">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Ερωτήσεις</p>
+            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">Ερωτήσεις</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">Συχνές ερωτήσεις</h2>
             <p className="mt-4 text-muted-foreground">
               Δεν βρίσκετε αυτό που ψάχνετε; Καλέστε μας στο 6934019617.
