@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import heroTechnician from "@/assets/hero-technician.jpg";
 import {
   Accordion,
@@ -156,6 +157,35 @@ function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
 }
 
 function Index() {
+  const [service, setService] = useState<string>("");
+  const [area, setArea] = useState<string>("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlService = params.get("service") ?? "";
+    if (urlService) setService(urlService);
+  }, []);
+
+  const selectService = (label: string) => {
+    setService(label);
+    const params = new URLSearchParams(window.location.search);
+    params.set("service", label);
+    window.history.replaceState({}, "", `${window.location.pathname}?${params}`);
+    document.getElementById("request")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const clearService = () => {
+    setService("");
+    const params = new URLSearchParams(window.location.search);
+    params.delete("service");
+    const query = params.toString();
+    window.history.replaceState(
+      {},
+      "",
+      `${window.location.pathname}${query ? `?${query}` : ""}`
+    );
+  };
+
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
       {/* HEADER */}
@@ -204,14 +234,34 @@ function Index() {
               onSubmit={(e) => e.preventDefault()}
               className="mt-9 grid gap-3 rounded-2xl border border-white/10 bg-surface p-3 sm:grid-cols-[1fr_1fr_auto]"
             >
+              <div className="relative">
+                {service ? (
+                  <div className="flex h-12 items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 px-4 text-ink-foreground">
+                    <span className="flex-1 truncate text-sm font-medium">{service}</span>
+                    <button
+                      type="button"
+                      onClick={clearService}
+                      aria-label="Αφαίρεση επιλεγμένης υπηρεσίας"
+                      className="rounded p-0.5 text-ink-foreground/70 transition hover:bg-primary/20 hover:text-ink-foreground"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ) : (
+                  <input
+                    type="text"
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                    aria-label="Τι εργασία χρειάζεστε"
+                    placeholder="Τι εργασία χρειάζεστε;"
+                    className="h-12 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+                  />
+                )}
+              </div>
               <input
                 type="text"
-                aria-label="Τι εργασία χρειάζεστε"
-                placeholder="Τι εργασία χρειάζεστε;"
-                className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
-              />
-              <input
-                type="text"
+                value={area}
+                onChange={(e) => setArea(e.target.value)}
                 aria-label="Περιοχή"
                 placeholder="Σε ποια περιοχή;"
                 className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
@@ -312,16 +362,25 @@ function Index() {
 
           <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {services.map(({ icon: Icon, label }) => (
-              <a
+              <button
                 key={label}
-                href="#request"
-                className="group flex items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 transition hover:border-primary/40 hover:shadow-md"
+                type="button"
+                onClick={() => selectService(label)}
+                className={`group flex items-center gap-4 rounded-xl border bg-card px-5 py-4 text-left transition hover:border-primary/40 hover:shadow-md ${
+                  service === label
+                    ? "border-primary/60 ring-1 ring-primary/30"
+                    : "border-border"
+                }`}
               >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg transition ${
+                  service === label
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-accent text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                }`}>
                   <Icon className="h-5 w-5" strokeWidth={1.7} />
                 </span>
                 <span className="text-sm font-medium leading-snug text-foreground">{label}</span>
-              </a>
+              </button>
             ))}
           </div>
         </div>
