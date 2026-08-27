@@ -34,6 +34,7 @@
   --color-surface-foreground: var(--surface-foreground);
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Sora", "Manrope", sans-serif;
+  --font-title: "Space Grotesk", "Manrope", sans-serif;
 }
 
 :root {
