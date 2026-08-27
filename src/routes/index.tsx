@@ -184,7 +184,7 @@ function Index() {
 
       {/* HERO */}
       <section id="request" className="bg-ink text-ink-foreground">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-ink-foreground/80">
               <ShieldCheck className="h-3.5 w-3.5 text-primary" />
