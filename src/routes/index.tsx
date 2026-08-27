@@ -8,9 +8,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
-  Zap, Wrench, Wifi, Tv, WashingMachine, Refrigerator, Cpu, Snowflake,
-  Hammer, Truck, Cog, Home, Grid3x3, ScrollText, Calculator, Layers,
-  Tent, Flame, Phone, Mail, MapPin, ArrowRight, ShieldCheck, BadgeCheck,
+  RectangleHorizontal, PanelTop, DoorOpen, Plug, Droplets, Ruler, Sofa, Frame,
+  Paintbrush, Palette, Thermometer, LayoutGrid, Fuel, Umbrella, Construction,
+  Wrench, Phone, Mail, MapPin, ArrowRight, ShieldCheck, BadgeCheck,
   Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles,
 } from "lucide-react";
 
