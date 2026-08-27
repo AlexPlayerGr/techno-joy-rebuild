@@ -45,15 +45,21 @@ export const Route = createFileRoute("/")({
 });
 
 const services = [
-  { icon: Zap, label: "Ηλεκτρολόγοι" },
-  { icon: Wrench, label: "Υδραυλικοί" },
-  { icon: Cpu, label: "Ηλεκτρονικά" },
-  { icon: Hammer, label: "Μερεμέτια" },
-  { icon: Cog, label: "Μηχανολόγοι" },
-  { icon: Home, label: "Μονώσεις" },
-  { icon: Grid3x3, label: "Πατώματα & πλακάκια" },
-  { icon: ScrollText, label: "Ρολά" },
-  { icon: Flame, label: "Φυσικό αέριο" },
+  { icon: RectangleHorizontal, label: "Αλουμίνας" },
+  { icon: PanelTop, label: "Ρολά" },
+  { icon: DoorOpen, label: "Γκαραζόπορτες" },
+  { icon: Plug, label: "Ηλεκτρολογικά" },
+  { icon: Droplets, label: "Υδραυλικά" },
+  { icon: Ruler, label: "Ξυλουργικά" },
+  { icon: Sofa, label: "Συναρμολογήσεις επίπλων" },
+  { icon: Frame, label: "Τζάμας" },
+  { icon: Paintbrush, label: "Ανακαινίσεις" },
+  { icon: Palette, label: "Ελαιοχρωματισμοί" },
+  { icon: Thermometer, label: "Θερμοπρόσοψη" },
+  { icon: LayoutGrid, label: "Πατωματζήδες πλακάκια" },
+  { icon: Fuel, label: "Φυσικό αέριο" },
+  { icon: Umbrella, label: "Μονώσεις" },
+  { icon: Construction, label: "Αλουμινοκατασκευές" },
 ];
 
 const stats = [
