@@ -21,13 +21,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Περιγράψτε την εργασία και λάβετε προσφορές από ελεγμένους τεχνικούς σε όλη την Ελλάδα. Διαφανείς τιμές, εγγύηση εργασίας, υποστήριξη 24/7.",
+          "Περιγράψτε την εργασία και λάβετε προσφορές από ελεγμένους τεχνικούς σε όλη την Αττική. Διαφανείς τιμές, εγγύηση εργασίας, υποστήριξη 24/7.",
       },
       { property: "og:title", content: "24texnikoi — Ελεγμένοι τεχνικοί, διαφανείς τιμές" },
       {
         property: "og:description",
         content:
-          "Λάβετε προσφορές από ελεγμένους τεχνικούς σε λίγα λεπτά. Διαφάνεια, εγγύηση και υποστήριξη σε όλη την Ελλάδα.",
+          "Λάβετε προσφορές από ελεγμένους τεχνικούς σε λίγα λεπτά. Διαφάνεια, εγγύηση και υποστήριξη σε όλη την Αττική.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -130,11 +130,11 @@ const faqs = [
   },
   {
     q: "Σε πόση ώρα θα λάβω απάντηση;",
-    a: "Η μέση απόκριση είναι κάτω από 20 λεπτά. Για επείγοντα περιστατικά (διαρροή, βλάβη ρεύματος, θέρμανση) προτεραιοποιούμε τεχνικούς που είναι διαθέσιμοι άμεσα.",
+    a: "Η μέση απόκριση είναι κάτω από 23 λεπτά. Για επείγοντα περιστατικά (διαρροή, βλάβη ρεύματος, θέρμανση) προτεραιοποιούμε τεχνικούς που είναι διαθέσιμοι άμεσα.",
   },
   {
     q: "Ποιες περιοχές καλύπτετε;",
-    a: "Καλύπτουμε όλη την Ελλάδα, με τη μεγαλύτερη πυκνότητα τεχνικών σε Αθήνα, Θεσσαλονίκη, Πάτρα, Λάρισα και Ηράκλειο.",
+    a: "Καλύπτουμε όλη την Αττική, με τη μεγαλύτερη πυκνότητα τεχνικών σε Αθήνα, Πειραιά, Περιστέρι, Γλυφάδα και Νέα Σμύρνη.",
   },
   {
     q: "Τι ισχύει αν δεν μείνω ικανοποιημένος;",
@@ -219,7 +219,7 @@ function Index() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-ink-foreground/80">
               <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-              Ελεγμένοι τεχνικοί σε όλη την Ελλάδα
+              Ελεγμένοι τεχνικοί σε όλη την Αττική
             </span>
             <h1 className="mt-6 font-display text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
               Ο σωστός τεχνικός,
@@ -301,7 +301,7 @@ function Index() {
                 ))}
               </div>
               <p className="mt-3 text-sm leading-relaxed text-ink-foreground/80">
-                «Τρεις προσφορές μέσα σε 20 λεπτά και καμία κρυφή χρέωση.»
+                «Τρεις προσφορές μέσα σε 23 λεπτά και καμία κρυφή χρέωση.»
               </p>
               <p className="mt-2 text-xs text-ink-foreground/55">Χρύσα Π. — Αθήνα</p>
             </div>
@@ -497,7 +497,7 @@ function Index() {
           <div>
             <Logo />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Συνδέουμε νοικοκυριά και επιχειρήσεις με ελεγμένους τεχνικούς σε όλη την Ελλάδα,
+              Συνδέουμε νοικοκυριά και επιχειρήσεις με ελεγμένους τεχνικούς σε όλη την Αττική,
               365 ημέρες τον χρόνο.
             </p>
           </div>
@@ -506,7 +506,7 @@ function Index() {
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-primary" /> 210 365 24 24</li>
               <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-primary" /> info@24texnikoi.gr</li>
-              <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-primary" /> Αθήνα, Ελλάδα</li>
+              <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-primary" /> Αθήνα, Αττική</li>
             </ul>
           </div>
           <div>
