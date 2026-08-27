@@ -240,7 +240,7 @@ function Index() {
 
             <form
               onSubmit={(e) => e.preventDefault()}
-              className="mt-9 grid gap-3 rounded-2xl border border-white/10 bg-surface p-3 sm:grid-cols-[1.6fr_0.8fr_auto]"
+              className="mt-9 grid gap-3 rounded-2xl border border-white/10 bg-surface p-3 sm:grid-cols-[1.6fr_0.45fr_auto]"
             >
               <div className="relative">
                 {service ? (
