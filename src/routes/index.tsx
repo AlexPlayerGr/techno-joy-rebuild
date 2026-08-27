@@ -17,13 +17,13 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "24texnikoi — Ελεγμένοι τεχνικοί, διαφανείς τιμές" },
+      { title: "24oresmastoremata — Ελεγμένοι τεχνικοί, διαφανείς τιμές" },
       {
         name: "description",
         content:
           "Περιγράψτε την εργασία και λάβετε προσφορές από ελεγμένους τεχνικούς σε όλη την Αττική. Διαφανείς τιμές, εγγύηση εργασίας, υποστήριξη 24/7.",
       },
-      { property: "og:title", content: "24texnikoi — Ελεγμένοι τεχνικοί, διαφανείς τιμές" },
+      { property: "og:title", content: "24oresmastoremata — Ελεγμένοι τεχνικοί, διαφανείς τιμές" },
       {
         property: "og:description",
         content:
@@ -192,16 +192,16 @@ function Index() {
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Logo />
-          <nav className="hidden items-center gap-6 text-xs font-medium text-muted-foreground lg:flex">
-            <a href="#top" className="transition hover:text-foreground">Αρχική σελίδα</a>
-            <a href="#how" className="transition hover:text-foreground">Πώς λειτουργεί</a>
-            <a href="#services" className="transition hover:text-foreground">Υπηρεσίες</a>
-            <a href="#trust" className="transition hover:text-foreground">Η εγγύησή μας</a>
-            <a href="#faq" className="transition hover:text-foreground">Ερωτήσεις</a>
+          <nav className="hidden items-center gap-4 text-[13px] font-medium text-muted-foreground lg:flex">
+            <a href="#top" className="whitespace-nowrap transition hover:text-foreground">Αρχική σελίδα</a>
+            <a href="#how" className="whitespace-nowrap transition hover:text-foreground">Πώς λειτουργεί</a>
+            <a href="#services" className="whitespace-nowrap transition hover:text-foreground">Υπηρεσίες</a>
+            <a href="#trust" className="whitespace-nowrap transition hover:text-foreground">Η εγγύησή μας</a>
+            <a href="#faq" className="whitespace-nowrap transition hover:text-foreground">Ερωτήσεις</a>
           </nav>
           <div className="flex items-center gap-3">
-            <a href="tel:+302103652424" className="hidden text-sm font-medium text-muted-foreground transition hover:text-foreground sm:block">
-              210 365 24 24
+            <a href="tel:6934019617" className="hidden text-sm font-medium text-muted-foreground transition hover:text-foreground sm:block">
+              6934019617
             </a>
             <a
               href="#request"
@@ -475,7 +475,7 @@ function Index() {
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Ερωτήσεις</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">Συχνές ερωτήσεις</h2>
             <p className="mt-4 text-muted-foreground">
-              Δεν βρίσκετε αυτό που ψάχνετε; Καλέστε μας στο 210 365 24 24.
+              Δεν βρίσκετε αυτό που ψάχνετε; Καλέστε μας στο 6934019617.
             </p>
           </div>
           <Accordion type="single" collapsible className="w-full">
@@ -504,8 +504,8 @@ function Index() {
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">Επικοινωνία</h3>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-              <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-primary" /> 210 365 24 24</li>
-              <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-primary" /> info@24texnikoi.gr</li>
+              <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-primary" /> 6934019617</li>
+              <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-primary" /> info@24oresmastoremata.gr</li>
               <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-primary" /> Αθήνα, Αττική</li>
             </ul>
           </div>
@@ -521,7 +521,7 @@ function Index() {
           </div>
         </div>
         <div className="border-t border-border py-6 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} 24texnikoi — Όλα τα δικαιώματα κατοχυρωμένα.
+          © {new Date().getFullYear()} 24oresmastoremata — Όλα τα δικαιώματα κατοχυρωμένα.
         </div>
       </footer>
     </div>
