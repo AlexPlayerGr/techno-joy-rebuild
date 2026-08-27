@@ -192,7 +192,7 @@ function Index() {
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Logo />
-          <nav className="hidden items-center gap-4 text-[15px] font-medium text-muted-foreground lg:flex">
+          <nav className="hidden items-center gap-4 text-base font-medium text-muted-foreground lg:flex">
             <a href="#top" className="whitespace-nowrap transition hover:text-foreground">Αρχική σελίδα</a>
             <a href="#how" className="whitespace-nowrap transition hover:text-foreground">Πώς λειτουργεί</a>
             <a href="#services" className="whitespace-nowrap transition hover:text-foreground">Υπηρεσίες</a>
