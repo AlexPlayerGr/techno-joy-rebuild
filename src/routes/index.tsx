@@ -228,7 +228,7 @@ function Index() {
 
             <form
               onSubmit={(e) => e.preventDefault()}
-              className="mt-9 grid gap-3 rounded-2xl border border-white/10 bg-surface p-3 sm:grid-cols-[1fr_1fr_auto]"
+              className="mt-9 grid gap-3 rounded-2xl border border-white/10 bg-surface p-3 sm:grid-cols-[1.6fr_0.8fr_auto]"
             >
               <div className="relative">
                 {service ? (
@@ -260,7 +260,7 @@ function Index() {
                 onChange={(e) => setArea(e.target.value)}
                 aria-label="Περιοχή"
                 placeholder="Περιοχή;"
-                className="h-12 rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+                className="h-14 rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
               />
               <button
                 type="submit"
