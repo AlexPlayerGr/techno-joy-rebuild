@@ -133,7 +133,7 @@ const faqs = [
     a: "Καλύπτουμε όλη την Αττική, με τη μεγαλύτερη πυκνότητα τεχνικών σε Αθήνα, Πειραιά, Περιστέρι, Γλυφάδα και Νέα Σμύρνη.",
   },
   {
-    q: "Τι ισχύει αν δεν μείνω ικανοποιημένος;",
+    q: "Πώς καλύπτεται η εγγύηση;",
     a: "Κάθε εργασία καλύπτεται από εγγύηση 6 μηνών. Επικοινωνείτε μαζί μας και αναλαμβάνουμε την επανόρθωση χωρίς επιπλέον χρέωση για εσάς.",
   },
 ];
@@ -250,7 +250,7 @@ function Index() {
                     onChange={(e) => setService(e.target.value)}
                     aria-label="Είδος εργασίας"
                     placeholder="Ποιο είδος εργασίας χρειάζεστε;"
-                    className="h-12 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+                    className="h-14 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-base text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
                   />
                 )}
               </div>
