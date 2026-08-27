@@ -1,0 +1,275 @@
+import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowLeft, ArrowRight, BadgeCheck, Phone, Wrench } from "lucide-react";
+
+export const Route = createFileRoute("/prosfores")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    service: typeof search.service === "string" && search.service ? search.service : undefined,
+    area: typeof search.area === "string" && search.area ? search.area : undefined,
+  }),
+  head: () => ({
+    meta: [
+      { title: "Προσφορές — 24oresmastoremata" },
+      {
+        name: "description",
+        content:
+          "Ζητήστε δωρεάν προσφορά από ελεγμένους τεχνικούς σε όλη την Αττική. Συγκρίνετε τιμές, διαβάστε κριτικές και επιλέξτε με ασφάλεια.",
+      },
+      { property: "og:title", content: "Προσφορές — 24oresmastoremata" },
+      {
+        property: "og:description",
+        content:
+          "Λάβετε δωρεάν προσφορές από ελεγμένους τεχνικούς σε λίγα λεπτά. Διαφάνεια, εγγύηση και υποστήριξη σε όλη την Αττική.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Prosfores,
+});
+
+const perks = [
+  "Δωρεάν & χωρίς υποχρέωση",
+  "Απαντήσεις σε 23 λεπτά",
+  "Ελεγμένοι τεχνικοί",
+  "Εγγύηση 6 μηνών",
+];
+
+function Logo() {
+  return (
+    <Link to="/" className="flex items-center gap-2.5 text-ink">
+      <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground">
+        <Wrench className="h-4.5 w-4.5" strokeWidth={2.2} />
+      </span>
+      <span className="font-display text-lg font-semibold tracking-tight">
+        24<span className="text-primary">oresmastoremata</span>
+      </span>
+    </Link>
+  );
+}
+
+function Prosfores() {
+  const navigate = useNavigate({ from: "/prosfores" });
+  const search = useSearch({ from: "/prosfores" });
+  const [service, setService] = useState(search.service ?? "");
+  const [area, setArea] = useState(search.area ?? "");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [notes, setNotes] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+    // Future: send to backend
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      {/* HEADER */}
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <Logo />
+          <nav className="hidden flex-1 items-center justify-center gap-8 text-sm font-medium text-muted-foreground lg:flex">
+            <Link to="/#how" className="whitespace-nowrap transition hover:text-foreground">
+              Πώς λειτουργεί
+            </Link>
+            <Link to="/#services" className="whitespace-nowrap transition hover:text-foreground">
+              Υπηρεσίες
+            </Link>
+            <Link to="/#trust" className="whitespace-nowrap transition hover:text-foreground">
+              Εγγύηση
+            </Link>
+            <Link to="/#faq" className="whitespace-nowrap transition hover:text-foreground">
+              Ερωτήσεις
+            </Link>
+          </nav>
+          <div className="flex items-center gap-3">
+            <a
+              href="tel:6934019617"
+              className="hidden text-base font-semibold text-foreground transition hover:text-primary sm:block"
+            >
+              6934019617
+            </a>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-accent"
+            >
+              <ArrowLeft className="h-4 w-4" /> Αρχική
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section className="bg-ink py-16 text-ink-foreground lg:py-20">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">
+              Προσφορές
+            </p>
+            <h1 className="mt-4 font-display text-3xl leading-[1.1] sm:text-4xl lg:text-5xl">
+              Λάβετε συγκρίσιμες προσφορές από ελεγμένους τεχνικούς
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-ink-foreground/70">
+              Συμπληρώστε τα παρακάτω στοιχεία και θα σας στείλουμε προσφορές από επαγγελματίες
+              της περιοχής σας. Χωρίς κρυφές χρεώσεις, χωρίς υποχρέωση.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FORM */}
+      <section className="py-16 lg:py-20">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_0.85fr]">
+          <div>
+            {submitted ? (
+              <div className="rounded-2xl border border-primary/30 bg-primary/5 p-8 text-center">
+                <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary text-primary-foreground">
+                  <BadgeCheck className="h-7 w-7" />
+                </div>
+                <h2 className="mt-5 font-display text-2xl">Το αίτημά σας καταχωρήθηκε</h2>
+                <p className="mt-3 text-muted-foreground">
+                  Θα επικοινωνήσουμε μαζί σας σύντομα με προσφορές από ελεγμένους τεχνικούς.
+                </p>
+                <Link
+                  to="/"
+                  className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90"
+                >
+                  Επιστροφή στην αρχική <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleSubmit}
+                className="rounded-2xl border border-border bg-card p-6 sm:p-8"
+              >
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="sm:col-span-2">
+                    <label htmlFor="service" className="mb-2 block text-sm font-medium">
+                      Είδος εργασίας
+                    </label>
+                    <input
+                      id="service"
+                      type="text"
+                      required
+                      value={service}
+                      onChange={(e) => setService(e.target.value)}
+                      placeholder="π.χ. Υδραυλικά, Ηλεκτρολογικά, Ανακαίνιση"
+                      className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="area" className="mb-2 block text-sm font-medium">
+                      Περιοχή
+                    </label>
+                    <input
+                      id="area"
+                      type="text"
+                      required
+                      value={area}
+                      onChange={(e) => setArea(e.target.value)}
+                      placeholder="π.χ. Αθήνα, Πειραιάς"
+                      className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="name" className="mb-2 block text-sm font-medium">
+                      Ονοματεπώνυμο
+                    </label>
+                    <input
+                      id="name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Το πλήρες όνομά σας"
+                      className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="phone" className="mb-2 block text-sm font-medium">
+                      Τηλέφωνο
+                    </label>
+                    <input
+                      id="phone"
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="69xxxxxxxx"
+                      className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="mb-2 block text-sm font-medium">
+                      Email
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="email@example.com"
+                      className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label htmlFor="notes" className="mb-2 block text-sm font-medium">
+                      Λεπτομέρειες εργασίας
+                    </label>
+                    <textarea
+                      id="notes"
+                      rows={4}
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      placeholder="Περιγράψτε όσο πιο αναλυτικά μπορείτε την εργασία που χρειάζεστε..."
+                      className="w-full resize-none rounded-xl border border-border bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 font-semibold text-primary-foreground transition hover:opacity-90 sm:w-auto sm:px-10"
+                >
+                  Ζήτησε προσφορά <ArrowRight className="h-4 w-4" />
+                </button>
+                <p className="mt-4 text-xs text-muted-foreground">
+                  Υποβάλλοντας το αίτημα, συμφωνείτε να επικοινωνήσουμε μαζί σας για την καλύτερη
+                  δυνατή εξυπηρέτηση. Δεν κοινοποιούμε τα στοιχεία σας σε τρίτους.
+                </p>
+              </form>
+            )}
+          </div>
+
+          <aside className="space-y-6">
+            <div className="rounded-2xl border border-border bg-card p-7">
+              <h3 className="font-display text-xl">Γιατί να ζητήσετε προσφορά;</h3>
+              <ul className="mt-5 space-y-4">
+                {perks.map((p) => (
+                  <li key={p} className="flex items-start gap-3 text-sm text-muted-foreground">
+                    <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-border bg-card p-7">
+              <h3 className="font-display text-xl">Χρειάζεστε βοήθεια;</h3>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Καλέστε μας καθημερινά και θα σας καθοδηγήσουμε στην κατάλληλη επιλογή.
+              </p>
+              <a
+                href="tel:6934019617"
+                className="mt-4 inline-flex items-center gap-2 text-base font-semibold text-primary transition hover:opacity-90"
+              >
+                <Phone className="h-4 w-4" /> 6934019617
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  );
+}

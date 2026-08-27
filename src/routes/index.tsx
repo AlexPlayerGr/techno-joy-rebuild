@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import heroTechnician from "@/assets/hero-technician.jpg";
 import {
@@ -156,6 +156,7 @@ function Index() {
   const [service, setService] = useState<string>("");
   const [area, setArea] = useState<string>("");
   const serviceRef = useRef<HTMLTextAreaElement>(null);
+  const navigate = useNavigate();
 
   const resizeService = () => {
     const el = serviceRef.current;
@@ -210,12 +211,12 @@ function Index() {
             <a href="tel:6934019617" className="hidden text-base font-semibold text-foreground transition hover:text-primary sm:block">
               6934019617
             </a>
-            <a
-              href="#request"
+            <Link
+              to="/prosfores"
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
             >
               Ζήτησε τεχνικό
-            </a>
+            </Link>
           </div>
         </div>
       </header>
@@ -238,13 +239,10 @@ function Index() {
               που έχουμε ελέγξει έναν προς έναν. Εσείς αποφασίζετε ήρεμα.
             </p>
 
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="mt-9 grid gap-3 rounded-2xl border border-white/10 bg-surface p-3 sm:grid-cols-[1.6fr_0.6fr_auto]"
-            >
+            <div className="mt-9 grid gap-3 rounded-2xl border border-white/10 bg-surface p-3 sm:grid-cols-[1.6fr_0.6fr_auto]">
               <div className="relative">
                 {service ? (
-                  <div className="flex min-h-12 items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 px-4 py-2 text-ink-foreground">
+                  <div data-service-chip className="flex min-h-12 items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 px-4 py-2 text-ink-foreground">
                     <span className="flex-1 whitespace-normal break-words text-sm font-medium">{service}</span>
                     <button
                       type="button"
@@ -276,12 +274,24 @@ function Index() {
                 className="h-14 w-full rounded-xl border border-white/10 bg-white/5 px-2 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
               />
               <button
-                type="submit"
+                type="button"
+                onClick={() => {
+                  const serviceEl = document.querySelector<HTMLTextAreaElement | HTMLInputElement>("[aria-label='Είδος εργασίας']");
+                  const areaEl = document.querySelector<HTMLInputElement>("[aria-label='Περιοχή']");
+                  const chipEl = document.querySelector("[data-service-chip] span");
+                  const currentService = chipEl?.textContent?.trim() ?? serviceEl?.value?.trim() ?? "";
+                  const currentArea = areaEl?.value?.trim() ?? "";
+                  const params = new URLSearchParams();
+                  if (currentService) params.set("service", currentService);
+                  if (currentArea) params.set("area", currentArea);
+                  const query = params.toString();
+                  window.location.href = `/prosfores${query ? `?${query}` : ""}`;
+                }}
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-semibold text-primary-foreground transition hover:opacity-90"
               >
                 Προσφορές <ArrowRight className="h-4 w-4" />
               </button>
-            </form>
+            </div>
 
             <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-sm text-ink-foreground/65">
               {["Δωρεάν προσφορές", "Άμεση διάθεση εξιδικευμένων τεχνικών", "Υποστήριξη 24/7"].map((t) => (
