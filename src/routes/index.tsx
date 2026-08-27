@@ -157,14 +157,14 @@ function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
 }
 
 function Index() {
-  const search = useSearch({ from: "/" });
   const [service, setService] = useState<string>("");
   const [area, setArea] = useState<string>("");
 
   useEffect(() => {
-    const urlService = typeof search.service === "string" ? search.service : "";
+    const params = new URLSearchParams(window.location.search);
+    const urlService = params.get("service") ?? "";
     if (urlService) setService(urlService);
-  }, [search.service]);
+  }, []);
 
   const selectService = (label: string) => {
     setService(label);
