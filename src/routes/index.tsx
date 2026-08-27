@@ -362,16 +362,25 @@ function Index() {
 
           <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {services.map(({ icon: Icon, label }) => (
-              <a
+              <button
                 key={label}
-                href="#request"
-                className="group flex items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 transition hover:border-primary/40 hover:shadow-md"
+                type="button"
+                onClick={() => selectService(label)}
+                className={`group flex items-center gap-4 rounded-xl border bg-card px-5 py-4 text-left transition hover:border-primary/40 hover:shadow-md ${
+                  service === label
+                    ? "border-primary/60 ring-1 ring-primary/30"
+                    : "border-border"
+                }`}
               >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg transition ${
+                  service === label
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-accent text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                }`}>
                   <Icon className="h-5 w-5" strokeWidth={1.7} />
                 </span>
                 <span className="text-sm font-medium leading-snug text-foreground">{label}</span>
-              </a>
+              </button>
             ))}
           </div>
         </div>
