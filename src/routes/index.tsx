@@ -273,7 +273,7 @@ function Index() {
                 onChange={(e) => setArea(e.target.value)}
                 aria-label="Περιοχή"
                 placeholder="Περιοχή;"
-                className="h-14 rounded-xl border border-white/10 bg-white/5 px-4 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+                className="h-14 w-full rounded-xl border border-white/10 bg-white/5 px-2 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
               />
               <button
                 type="submit"
