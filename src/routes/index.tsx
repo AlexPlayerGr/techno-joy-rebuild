@@ -67,7 +67,7 @@ const services = [
 ];
 
 const stats = [
-  { value: "18′", label: "μέση απόκριση" },
+  { value: "23′", label: "μέση απόκριση" },
   { value: "41.000+", label: "ολοκληρωμένες εργασίες" },
   { value: "4,8/5", label: "μέση βαθμολογία" },
   { value: "365", label: "ημέρες κάλυψης" },
