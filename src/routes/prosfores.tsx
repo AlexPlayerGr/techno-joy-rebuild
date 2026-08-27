@@ -72,16 +72,16 @@ function Prosfores() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Logo />
           <nav className="hidden flex-1 items-center justify-center gap-8 text-sm font-medium text-muted-foreground lg:flex">
-            <Link to="/#how" className="whitespace-nowrap transition hover:text-foreground">
+            <Link to="/" hash="how" className="whitespace-nowrap transition hover:text-foreground">
               Πώς λειτουργεί
             </Link>
-            <Link to="/#services" className="whitespace-nowrap transition hover:text-foreground">
+            <Link to="/" hash="services" className="whitespace-nowrap transition hover:text-foreground">
               Υπηρεσίες
             </Link>
-            <Link to="/#trust" className="whitespace-nowrap transition hover:text-foreground">
+            <Link to="/" hash="trust" className="whitespace-nowrap transition hover:text-foreground">
               Εγγύηση
             </Link>
-            <Link to="/#faq" className="whitespace-nowrap transition hover:text-foreground">
+            <Link to="/" hash="faq" className="whitespace-nowrap transition hover:text-foreground">
               Ερωτήσεις
             </Link>
           </nav>
