@@ -46,14 +46,21 @@ function Logo() {
 
 function Prosfores() {
   const navigate = useNavigate({ from: "/prosfores" });
-  const search = useSearch({ from: "/prosfores" });
-  const [service, setService] = useState(search.service ?? "");
-  const [area, setArea] = useState(search.area ?? "");
+  const [service, setService] = useState("");
+  const [area, setArea] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlService = params.get("service") ?? "";
+    const urlArea = params.get("area") ?? "";
+    if (urlService) setService(urlService);
+    if (urlArea) setArea(urlArea);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
