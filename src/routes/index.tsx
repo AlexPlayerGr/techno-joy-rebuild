@@ -262,7 +262,7 @@ function Index() {
                     value={service}
                     onChange={(e) => setService(e.target.value)}
                     aria-label="Είδος εργασίας"
-                    placeholder="Ποιο είδος εργασίας χρειάζεστε;"
+                    placeholder="τι ειδους εργασιας χρειάζεστε;"
                     className="min-h-14 w-full resize-none overflow-hidden rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-base text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
                   />
                 )}
