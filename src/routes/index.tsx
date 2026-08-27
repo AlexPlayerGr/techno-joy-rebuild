@@ -157,6 +157,35 @@ function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
 }
 
 function Index() {
+  const search = useSearch({ from: "/" });
+  const [service, setService] = useState<string>("");
+  const [area, setArea] = useState<string>("");
+
+  useEffect(() => {
+    const urlService = typeof search.service === "string" ? search.service : "";
+    if (urlService) setService(urlService);
+  }, [search.service]);
+
+  const selectService = (label: string) => {
+    setService(label);
+    const params = new URLSearchParams(window.location.search);
+    params.set("service", label);
+    window.history.replaceState({}, "", `${window.location.pathname}?${params}`);
+    document.getElementById("request")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const clearService = () => {
+    setService("");
+    const params = new URLSearchParams(window.location.search);
+    params.delete("service");
+    const query = params.toString();
+    window.history.replaceState(
+      {},
+      "",
+      `${window.location.pathname}${query ? `?${query}` : ""}`
+    );
+  };
+
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
       {/* HEADER */}
