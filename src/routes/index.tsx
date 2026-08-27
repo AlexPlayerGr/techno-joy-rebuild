@@ -193,6 +193,7 @@ function Index() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Logo />
           <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground lg:flex">
+            <a href="#top" className="transition hover:text-foreground">Αρχική σελίδα</a>
             <a href="#how" className="transition hover:text-foreground">Πώς λειτουργεί</a>
             <a href="#services" className="transition hover:text-foreground">Υπηρεσίες</a>
             <a href="#trust" className="transition hover:text-foreground">Η εγγύησή μας</a>
