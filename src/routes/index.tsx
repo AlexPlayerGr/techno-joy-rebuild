@@ -239,10 +239,10 @@ function Index() {
               που έχουμε ελέγξει έναν προς έναν. Εσείς αποφασίζετε ήρεμα.
             </p>
 
-            <div className="mt-9 grid gap-3 rounded-2xl border border-white/10 bg-surface p-3 sm:grid-cols-[2.2fr_0.5fr_auto]">
+            <div className="mt-9 grid gap-2 rounded-2xl border border-white/10 bg-surface p-2 sm:grid-cols-[1.8fr_0.55fr_auto]">
               <div className="relative">
                 {service ? (
-                  <div data-service-chip className="flex min-h-12 items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 px-4 py-2 text-ink-foreground">
+                  <div data-service-chip className="flex min-h-12 items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 px-3 py-2 text-ink-foreground">
                     <span className="flex-1 whitespace-normal break-words text-sm font-medium">{service}</span>
                     <button
                       type="button"
@@ -261,7 +261,7 @@ function Index() {
                     onChange={(e) => setService(e.target.value)}
                     aria-label="Είδος εργασίας"
                     placeholder="Τι είδους εργασίας χρειάζεστε;"
-                    className="min-h-14 w-full resize-none overflow-hidden rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-base text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+                    className="min-h-12 w-full resize-none overflow-hidden rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-sm text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
                   />
                 )}
               </div>
@@ -271,7 +271,7 @@ function Index() {
                 onChange={(e) => setArea(e.target.value)}
                 aria-label="Περιοχή"
                 placeholder="Περιοχή;"
-                className="h-14 w-full rounded-xl border border-white/10 bg-white/5 px-2 text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+                className="h-12 w-full rounded-xl border border-white/10 bg-white/5 px-2 text-sm text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
               />
               <button
                 type="button"
@@ -287,9 +287,9 @@ function Index() {
                   const query = params.toString();
                   window.location.href = `/prosfores${query ? `?${query}` : ""}`;
                 }}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-semibold text-primary-foreground transition hover:opacity-90"
+                className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
               >
-                Προσφορές <ArrowRight className="h-4 w-4" />
+                Προσφορές <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
 
