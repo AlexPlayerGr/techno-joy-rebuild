@@ -409,7 +409,7 @@ function Index() {
       <section id="trust" className="py-24">
         <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">Η εγγύησή μας</p>
+            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">ΕΓΓΥΗΣΗ ΠΟΙΟΤΗΤΑΣ</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">
               Η εμπιστοσύνη δεν υπόσχεται. Αποδεικνύεται.
             </h2>
