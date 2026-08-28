@@ -110,7 +110,7 @@ function Prosfores() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">
-              Προσφορές
+              ΠΡΟΣΦΟΡΕΣ
             </p>
             <h1 className="mt-4 font-display text-3xl leading-[1.1] sm:text-4xl lg:text-5xl">
               Λάβετε συγκρίσιμες προσφορές από ελεγμένους τεχνικούς

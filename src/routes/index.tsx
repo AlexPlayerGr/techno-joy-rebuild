@@ -343,7 +343,7 @@ function Index() {
       <section id="how" className="py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">Πώς λειτουργεί</p>
+            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">ΠΩΣ ΛΕΙΤΟΥΡΓΕΙ</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">Τρία βήματα, καμία αβεβαιότητα</h2>
           </div>
 
@@ -371,7 +371,7 @@ function Index() {
       <section id="services" className="border-y border-border bg-secondary py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">Ειδικότητες</p>
+            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">ΕΙΔΙΚΟΤΗΤΕΣ</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">Οι υπηρεσίες που καλύπτουμε</h2>
             <p className="mt-4 text-muted-foreground">
               Από μια απλή επισκευή μέχρι μια πλήρη εγκατάσταση — βρίσκουμε τον κατάλληλο
@@ -437,7 +437,7 @@ function Index() {
       <section className="border-y border-border bg-secondary py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-2xl">
-            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">Είπαν για εμάς</p>
+            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">ΕΙΠΑΝ ΓΙΑ ΕΜΑΣ</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">Πελάτες και τεχνικοί</h2>
           </div>
 
@@ -490,7 +490,7 @@ function Index() {
       <section id="faq" className="py-24">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">Ερωτήσεις</p>
+            <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">ΕΡΩΤΗΣΕΙΣ</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">Συχνές ερωτήσεις</h2>
             <p className="mt-4 text-muted-foreground">
               Δεν βρίσκετε αυτό που ψάχνετε; Καλέστε μας στο 6934019617.
@@ -520,7 +520,7 @@ function Index() {
             </p>
           </div>
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">Επικοινωνία</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">ΕΠΙΚΟΙΝΩΝΙΑ</h3>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-primary" /> 6934019617</li>
               <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-primary" /> info@24oresmastoremata.gr</li>
@@ -528,7 +528,7 @@ function Index() {
             </ul>
           </div>
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">Δημοφιλή</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">ΔΗΜΟΦΙΛΗ</h3>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               {services.slice(0, 5).map((s) => (
                 <li key={s.label}>
