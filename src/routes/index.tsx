@@ -239,7 +239,7 @@ function Index() {
               που έχουμε ελέγξει έναν προς έναν. Εσείς αποφασίζετε ήρεμα.
             </p>
 
-            <div className="mt-9 grid gap-3 rounded-2xl border border-white/10 bg-surface p-3 sm:grid-cols-[1.6fr_0.6fr_auto]">
+            <div className="mt-9 grid gap-3 rounded-2xl border border-white/10 bg-surface p-3 sm:grid-cols-[2.2fr_0.5fr_auto]">
               <div className="relative">
                 {service ? (
                   <div data-service-chip className="flex min-h-12 items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 px-4 py-2 text-ink-foreground">
