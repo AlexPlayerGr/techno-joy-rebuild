@@ -264,11 +264,17 @@ function Prosfores() {
                     />
                   </div>
                 </div>
+                {error && (
+                  <p className="mt-4 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive">
+                    {error}
+                  </p>
+                )}
                 <button
                   type="submit"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 font-semibold text-primary-foreground transition hover:opacity-90 sm:w-auto sm:px-10"
+                  disabled={sending}
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 font-semibold text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-10"
                 >
-                  Ζήτησε προσφορά <ArrowRight className="h-4 w-4" />
+                  {sending ? "Αποστολή..." : "Ζήτησε προσφορά"} <ArrowRight className="h-4 w-4" />
                 </button>
                 <p className="mt-4 text-xs text-muted-foreground">
                   Υποβάλλοντας το αίτημα, συμφωνείτε να επικοινωνήσουμε μαζί σας για την καλύτερη
