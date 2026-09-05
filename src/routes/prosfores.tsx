@@ -62,10 +62,42 @@ function Prosfores() {
     if (urlArea) setArea(urlArea);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    // Future: send to backend
+    setSending(true);
+    setError("");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: "50a922c8-e1d0-4ccc-aef2-f338cfcd629a",
+          subject: `Νέο αίτημα προσφοράς — ${service}`,
+          service,
+          area,
+          name,
+          phone,
+          email,
+          notes,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || "Αποτυχία αποστολής");
+      setSubmitted(true);
+      setService("");
+      setArea("");
+      setName("");
+      setPhone("");
+      setEmail("");
+      setNotes("");
+    } catch {
+      setError("Κάτι πήγε στραβά. Δοκιμάστε ξανά ή καλέστε μας στο 6934019617.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
