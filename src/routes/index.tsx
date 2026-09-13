@@ -158,22 +158,22 @@ function ServiceCloud() {
     services[12], services[13], services[14],
   ];
   return (
-    <div className="relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-surface p-6 sm:p-8">
-      <div className="mb-5">
+    <div className="relative flex h-full min-h-[460px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-surface p-6 pb-24 sm:p-8 sm:pb-28">
+      <div className="mb-4 sm:mb-5">
         <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">ΥΠΗΡΕΣΙΕΣ</p>
         <p className="mt-1 text-sm text-ink-foreground/60">Διάφορες ειδικότητες, ένα σημείο αναφοράς.</p>
       </div>
-      <div className="grid flex-1 grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4">
+      <div className="grid flex-1 grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3">
         {featured.map((s, i) => {
           const Icon = s.icon;
           const delay = `${i * 40}ms`;
           return (
             <div
               key={s.label}
-              className="animate-fade-in-up group flex flex-col items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-center transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10 sm:p-4"
+              className="animate-fade-in-up group flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 p-2 text-center transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10 sm:p-3"
               style={{ animationDelay: delay, opacity: 0 }}
             >
-              <Icon className="h-6 w-6 text-primary sm:h-7 sm:w-7" strokeWidth={1.8} />
+              <Icon className="h-5 w-5 text-primary sm:h-6 sm:w-6" strokeWidth={1.8} />
               <span className="text-[10px] font-medium leading-tight text-ink-foreground/80 sm:text-xs">{s.label}</span>
             </div>
           );
