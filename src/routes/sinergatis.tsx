@@ -70,6 +70,7 @@ function Logo() {
 }
 
 function Sinergatis() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [specialty, setSpecialty] = useState("");
   const [area, setArea] = useState("");
   const [name, setName] = useState("");

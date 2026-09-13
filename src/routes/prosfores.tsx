@@ -46,6 +46,7 @@ function Logo() {
 
 function Prosfores() {
   const navigate = useNavigate({ from: "/prosfores" });
+  const [menuOpen, setMenuOpen] = useState(false);
   const [service, setService] = useState("");
   const [area, setArea] = useState("");
   const [name, setName] = useState("");
