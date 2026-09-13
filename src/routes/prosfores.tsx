@@ -316,6 +316,14 @@ function Prosfores() {
           </aside>
         </div>
       </section>
+      <a
+        href="tel:6934019617"
+        className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-center gap-2.5 bg-primary px-4 py-3.5 text-primary-foreground shadow-[0_-4px_20px_rgba(0,0,0,0.12)] transition hover:opacity-95 md:hidden"
+      >
+        <Phone className="h-5 w-5" strokeWidth={2} />
+        <span className="text-sm font-semibold">Καλέστε τώρα — 6934019617</span>
+      </a>
+      <div className="h-16 md:hidden" aria-hidden="true" />
     </div>
   );
 }
