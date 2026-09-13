@@ -351,6 +351,12 @@ function Index() {
                 Προσφορές <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
+            <p className="mt-3 text-sm text-ink-foreground/60">
+              Προτιμάτε να μιλήσετε;{" "}
+              <a href="tel:6934019617" className="font-medium text-ink-foreground transition hover:text-primary">
+                Καλέστε μας στο 6934019617
+              </a>
+            </p>
 
             <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-sm text-ink-foreground/65">
               {["Δωρεάν προσφορές", "Άμεση διάθεση εξιδικευμένων τεχνικών", "Υποστήριξη 24/7"].map((t) => (
@@ -599,6 +605,14 @@ function Index() {
           © {new Date().getFullYear()} 24oresmastoremata — Όλα τα δικαιώματα κατοχυρωμένα.
         </div>
       </footer>
+      <a
+        href="tel:6934019617"
+        className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-center gap-2.5 bg-primary px-4 py-3.5 text-primary-foreground shadow-[0_-4px_20px_rgba(0,0,0,0.12)] transition hover:opacity-95 md:hidden"
+      >
+        <Phone className="h-5 w-5" strokeWidth={2} />
+        <span className="text-sm font-semibold">Καλέστε τώρα — 6934019617</span>
+      </a>
+      <div className="h-16 md:hidden" aria-hidden="true" />
     </div>
   );
 }
