@@ -200,8 +200,9 @@ function Logo({
       </a>
       <a
         href="tel:6934019617"
-        className="inline font-display text-base font-semibold tracking-tight text-foreground sm:hidden"
+        className="inline-flex items-center gap-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:hidden"
       >
+        <Phone className="h-4 w-4 text-primary" strokeWidth={2} />
         6934019617
       </a>
     </div>
@@ -301,13 +302,6 @@ function Index() {
             <a href="#faq" className="whitespace-nowrap transition hover:text-foreground">Ερωτήσεις</a>
           </nav>
           <div className="flex items-center gap-2 sm:gap-3">
-            <a
-              href="tel:6934019617"
-              aria-label="Κλήση στο 6934019617"
-              className="grid h-9 w-9 place-items-center rounded-full border border-border bg-accent text-primary transition hover:bg-primary hover:text-primary-foreground sm:hidden"
-            >
-              <Phone className="h-4 w-4" strokeWidth={2} />
-            </a>
             <a href="tel:6934019617" className="hidden text-base font-semibold text-foreground transition hover:text-primary sm:block">
               6934019617
             </a>
