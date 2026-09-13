@@ -436,26 +436,26 @@ function Index() {
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
             {services.map(({ icon: Icon, label }) => (
               <button
                 key={label}
                 type="button"
                 onClick={() => selectService(label)}
-                className={`group flex items-center gap-4 rounded-xl border bg-card px-5 py-4 text-left transition hover:border-primary/40 hover:shadow-md ${
+                className={`group flex items-center gap-2.5 rounded-xl border bg-card px-3 py-3 text-left transition hover:border-primary/40 hover:shadow-md sm:gap-4 sm:px-5 sm:py-4 ${
                   service === label
                     ? "border-primary/60 ring-1 ring-primary/30"
                     : "border-border"
                 }`}
               >
-                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg transition ${
+                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition sm:h-10 sm:w-10 ${
                   service === label
                     ? "bg-primary text-primary-foreground"
                     : "bg-accent text-primary group-hover:bg-primary group-hover:text-primary-foreground"
                 }`}>
-                  <Icon className="h-5 w-5" strokeWidth={1.7} />
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.7} />
                 </span>
-                <span className="text-sm font-medium leading-snug text-foreground">{label}</span>
+                <span className="min-w-0 flex-1 break-words text-xs font-medium leading-snug text-foreground sm:text-sm">{label}</span>
               </button>
             ))}
           </div>
