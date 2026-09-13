@@ -12,7 +12,7 @@ import {
   Wrench, Phone, Mail, MapPin, ArrowRight, ShieldCheck, BadgeCheck,
   Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles, X,
 } from "lucide-react";
-import phoneIconAsset from "@/assets/phone_icon_button.png.asset.json";
+
 
 
 export const Route = createFileRoute("/")({
