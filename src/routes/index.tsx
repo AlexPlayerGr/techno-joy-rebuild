@@ -10,7 +10,7 @@ import {
   RectangleHorizontal, PanelTop, DoorOpen, Plug, Droplets, Ruler, Sofa, Frame,
   Paintbrush, Palette, Thermometer, LayoutGrid, Fuel, Umbrella, Construction,
   Wrench, Phone, Mail, MapPin, ArrowRight, ShieldCheck, BadgeCheck,
-  Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles, Menu, X,
+  Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles, X,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -161,13 +161,34 @@ const faqs = [
   },
 ];
 
-function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
+function Logo({
+  tone = "light",
+  menuOpen,
+  onMenuToggle,
+}: {
+  tone?: "light" | "dark";
+  menuOpen?: boolean;
+  onMenuToggle?: () => void;
+}) {
   const text = tone === "light" ? "text-ink" : "text-ink-foreground";
   return (
     <div className={`flex items-center gap-2.5 ${text}`}>
+      <button
+        type="button"
+        onClick={onMenuToggle}
+        aria-label={menuOpen ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
+        aria-expanded={menuOpen}
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground transition hover:opacity-90 lg:hidden"
+      >
+        {menuOpen ? (
+          <X className="h-4.5 w-4.5" strokeWidth={2.2} />
+        ) : (
+          <Wrench className="h-4.5 w-4.5" strokeWidth={2.2} />
+        )}
+      </button>
       <a
         href="#top"
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground"
+        className="hidden h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground lg:grid"
       >
         <Wrench className="h-4.5 w-4.5" strokeWidth={2.2} />
       </a>
@@ -272,7 +293,7 @@ function Index() {
       {/* HEADER */}
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
-          <Logo />
+          <Logo menuOpen={menuOpen} onMenuToggle={() => setMenuOpen((o) => !o)} />
           <nav className="hidden flex-1 items-center justify-center gap-8 text-sm font-medium text-muted-foreground lg:flex">
             <a href="#how" className="whitespace-nowrap transition hover:text-foreground">Πώς λειτουργεί</a>
             <a href="#services" className="whitespace-nowrap transition hover:text-foreground">Υπηρεσίες</a>
@@ -296,15 +317,6 @@ function Index() {
             >
               Ζήτησε τεχνικό
             </Link>
-            <button
-              type="button"
-              onClick={() => setMenuOpen((o) => !o)}
-              aria-label={menuOpen ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
-              aria-expanded={menuOpen}
-              className="grid h-9 w-9 place-items-center rounded-lg border border-border text-foreground transition hover:bg-accent lg:hidden"
-            >
-              {menuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
-            </button>
           </div>
         </div>
         {menuOpen && (
