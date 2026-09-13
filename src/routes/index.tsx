@@ -298,6 +298,13 @@ function Index() {
             <a href="tel:6934019617" className="hidden text-base font-semibold text-foreground transition hover:text-primary sm:block">
               6934019617
             </a>
+            <a
+              href="tel:6934019617"
+              aria-label="Κλήση 6934019617"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground transition hover:opacity-90 sm:hidden"
+            >
+              <Phone className="h-4.5 w-4.5" strokeWidth={2.2} />
+            </a>
             <Link
               to="/prosfores"
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition hover:opacity-90 sm:px-4 sm:py-2.5 sm:text-sm"
