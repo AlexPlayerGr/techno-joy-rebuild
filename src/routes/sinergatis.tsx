@@ -1,6 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, BadgeCheck, Phone, Wrench } from "lucide-react";
+import { format } from "date-fns";
+import { ArrowLeft, ArrowRight, BadgeCheck, CalendarIcon, Phone, Wrench } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 export const Route = createFileRoute("/sinergatis")({
   head: () => ({
