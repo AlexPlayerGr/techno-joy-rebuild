@@ -472,7 +472,7 @@ function Index() {
 
           <div className="grid gap-5 sm:grid-cols-2">
             {guarantees.map((g) => (
-              <div key={g.title} className="rounded-2xl border border-border bg-card p-7">
+              <div key={g.title} className="rounded-2xl border border-border bg-card p-7 transition hover:-translate-y-1 hover:shadow-lg">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent text-primary">
                   <g.icon className="h-5 w-5" strokeWidth={1.8} />
                 </span>
