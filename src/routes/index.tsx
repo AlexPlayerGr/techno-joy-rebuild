@@ -161,13 +161,34 @@ const faqs = [
   },
 ];
 
-function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
+function Logo({
+  tone = "light",
+  menuOpen,
+  onMenuToggle,
+}: {
+  tone?: "light" | "dark";
+  menuOpen?: boolean;
+  onMenuToggle?: () => void;
+}) {
   const text = tone === "light" ? "text-ink" : "text-ink-foreground";
   return (
     <div className={`flex items-center gap-2.5 ${text}`}>
+      <button
+        type="button"
+        onClick={onMenuToggle}
+        aria-label={menuOpen ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
+        aria-expanded={menuOpen}
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground transition hover:opacity-90 lg:hidden"
+      >
+        {menuOpen ? (
+          <X className="h-4.5 w-4.5" strokeWidth={2.2} />
+        ) : (
+          <Wrench className="h-4.5 w-4.5" strokeWidth={2.2} />
+        )}
+      </button>
       <a
         href="#top"
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground"
+        className="hidden h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground lg:grid"
       >
         <Wrench className="h-4.5 w-4.5" strokeWidth={2.2} />
       </a>
