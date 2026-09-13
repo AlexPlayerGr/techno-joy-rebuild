@@ -293,7 +293,7 @@ function Index() {
               <br />
               χωρίς ρίσκο και χωρίς εκπλήξεις.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-foreground/70">
+            <p className="mt-6 hidden max-w-xl text-lg leading-relaxed text-ink-foreground/70 lg:block">
                Περιγράψτε την εργασία σας ή καλεσετέ μας και λάβετε συγκρίσιμες προσφορές από επαγγελματίες
               που έχουμε ελέγξει έναν προς έναν. Εσείς αποφασίζετε ήρεμα.
             </p>
