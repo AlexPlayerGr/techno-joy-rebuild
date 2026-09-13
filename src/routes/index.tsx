@@ -1,6 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import heroTechnician from "@/assets/hero-technician.jpg";
 import {
   Accordion,
   AccordionContent,
@@ -337,15 +336,7 @@ function Index() {
           </div>
 
           <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-white/10">
-              <img
-                src={heroTechnician}
-                alt="Επαγγελματίας τεχνικός σε συνεργείο, έτοιμος για εργασία"
-                width={1200}
-                height={1408}
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <ServiceCloud />
             <div className="absolute -bottom-6 left-6 right-6 rounded-2xl border border-white/10 bg-surface/95 p-5 backdrop-blur sm:right-auto sm:w-72">
               <div className="flex items-center gap-1 text-primary">
                 {Array.from({ length: 5 }).map((_, i) => (
