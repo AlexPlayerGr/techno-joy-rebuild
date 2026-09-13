@@ -528,12 +528,12 @@ function Index() {
               και της περιοχής σας, με πελάτες που ξέρουν ήδη τι θέλουν.
             </p>
           </div>
-          <a
-            href="#request"
+          <Link
+            to="/sinergatis"
             className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition hover:opacity-90"
           >
             Γίνε συνεργάτης <ArrowRight className="h-4 w-4" />
-          </a>
+          </Link>
         </div>
       </section>
 
