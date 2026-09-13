@@ -297,15 +297,20 @@ function Prosfores() {
               </ul>
             </div>
             <div className="rounded-2xl border border-border bg-card p-7">
-              <h3 className="font-display text-xl">Χρειάζεστε βοήθεια;</h3>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Καλέστε μας καθημερινά και θα σας καθοδηγήσουμε στην κατάλληλη επιλογή.
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-primary/10 text-primary">
+                  <Phone className="h-5 w-5" strokeWidth={2} />
+                </span>
+                <h3 className="font-display text-xl">Χρειάζεστε βοήθεια;</h3>
+              </div>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Προτιμάτε να μιλήσετε; Καλέστε μας και θα σας καθοδηγήσουμε στην κατάλληλη επιλογή.
               </p>
               <a
                 href="tel:6934019617"
-                className="mt-4 inline-flex items-center gap-2 text-base font-semibold text-primary transition hover:opacity-90"
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
               >
-                <Phone className="h-4 w-4" /> 6934019617
+                <Phone className="h-4 w-4" /> Κλήση τώρα — 6934019617
               </a>
             </div>
           </aside>
