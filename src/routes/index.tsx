@@ -172,7 +172,7 @@ function Logo({
 }) {
   const text = tone === "light" ? "text-ink" : "text-ink-foreground";
   return (
-    <div className={`relative flex items-center gap-2.5 ${text}`}>
+    <div className={`relative flex items-center gap-2.5 self-stretch ${text}`}>
       <button
         type="button"
         onClick={onMenuToggle}
