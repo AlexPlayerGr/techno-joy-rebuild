@@ -293,7 +293,7 @@ function Index() {
       {/* HEADER */}
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
-          <Logo />
+          <Logo menuOpen={menuOpen} onMenuToggle={() => setMenuOpen((o) => !o)} />
           <nav className="hidden flex-1 items-center justify-center gap-8 text-sm font-medium text-muted-foreground lg:flex">
             <a href="#how" className="whitespace-nowrap transition hover:text-foreground">Πώς λειτουργεί</a>
             <a href="#services" className="whitespace-nowrap transition hover:text-foreground">Υπηρεσίες</a>
