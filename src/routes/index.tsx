@@ -196,7 +196,7 @@ function Logo({
       </a>
       <a
         href="#top"
-        className="mx-auto font-display text-base font-semibold tracking-tight sm:text-lg lg:mx-0"
+        className="mx-auto font-display text-lg font-semibold tracking-tight sm:text-xl lg:mx-0 lg:text-2xl"
       >
         24<span className="text-primary">oresmastoremata</span>
       </a>
