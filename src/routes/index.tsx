@@ -351,6 +351,12 @@ function Index() {
                 Προσφορές <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
+            <p className="mt-3 text-sm text-ink-foreground/60">
+              Προτιμάτε να μιλήσετε;{" "}
+              <a href="tel:6934019617" className="font-medium text-ink-foreground transition hover:text-primary">
+                Καλέστε μας στο 6934019617
+              </a>
+            </p>
 
             <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-sm text-ink-foreground/65">
               {["Δωρεάν προσφορές", "Άμεση διάθεση εξιδικευμένων τεχνικών", "Υποστήριξη 24/7"].map((t) => (
