@@ -175,7 +175,7 @@ function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
   );
 }
 
-function ServiceCloud() {
+function ServiceCloud({ onSelect }: { onSelect: (label: string) => void }) {
   const featured = [
     services[0], services[1], services[2], services[3], services[4], services[5],
     services[6], services[7], services[8], services[9], services[10], services[11],
@@ -192,14 +192,16 @@ function ServiceCloud() {
           const Icon = s.icon;
           const delay = `${i * 40}ms`;
           return (
-            <div
+            <button
               key={s.label}
-              className="animate-fade-in-up group flex min-h-[74px] flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 p-2.5 text-center transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10 sm:min-h-[84px] sm:p-3.5"
+              type="button"
+              onClick={() => onSelect(s.label)}
+              className="animate-fade-in-up group flex min-h-[74px] flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 p-2.5 text-center transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10 focus:border-primary/40 focus:bg-primary/10 focus:outline-none sm:min-h-[84px] sm:p-3.5"
               style={{ animationDelay: delay, opacity: 0 }}
             >
               <Icon className="h-5 w-5 shrink-0 text-primary" strokeWidth={1.8} />
               <span className="break-words text-[10px] font-medium leading-[1.15] text-ink-foreground/80 sm:text-[11px]">{s.label}</span>
-            </div>
+            </button>
           );
         })}
       </div>
