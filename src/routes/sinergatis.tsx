@@ -240,6 +240,9 @@ function Sinergatis() {
                           selected={dob}
                           onSelect={setDob}
                           initialFocus
+                          captionLayout="dropdown"
+                          fromYear={1940}
+                          toYear={new Date().getFullYear()}
                           className={cn("p-3 pointer-events-auto")}
                         />
                       </PopoverContent>
