@@ -1,6 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import heroTechnician from "@/assets/hero-technician.jpg";
 import {
   Accordion,
   AccordionContent,
@@ -149,6 +148,40 @@ function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
         24<span className="text-primary">oresmastoremata</span>
       </span>
     </a>
+  );
+}
+
+function ServiceCloud() {
+  const featured = [
+    services[0], services[1], services[2], services[3], services[4], services[5],
+    services[6], services[7], services[8], services[9], services[10], services[11],
+    services[12], services[13], services[14],
+  ];
+  return (
+    <div className="relative flex h-full min-h-[460px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-surface p-6 pb-24 sm:p-8 sm:pb-28">
+      <div className="mb-4 sm:mb-5">
+        <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">ΥΠΗΡΕΣΙΕΣ</p>
+        <p className="mt-1 text-sm text-ink-foreground/60">Διάφορες ειδικότητες, ένα σημείο αναφοράς.</p>
+      </div>
+      <div className="grid flex-1 grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3">
+        {featured.map((s, i) => {
+          const Icon = s.icon;
+          const delay = `${i * 40}ms`;
+          return (
+            <div
+              key={s.label}
+              className="animate-fade-in-up group flex flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 p-2 text-center transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10 sm:p-3"
+              style={{ animationDelay: delay, opacity: 0 }}
+            >
+              <Icon className="h-5 w-5 text-primary sm:h-6 sm:w-6" strokeWidth={1.8} />
+              <span className="text-[10px] font-medium leading-tight text-ink-foreground/80 sm:text-xs">{s.label}</span>
+            </div>
+          );
+        })}
+      </div>
+      <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-primary/5 blur-3xl" />
+    </div>
   );
 }
 
@@ -303,15 +336,7 @@ function Index() {
           </div>
 
           <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-white/10">
-              <img
-                src={heroTechnician}
-                alt="Επαγγελματίας τεχνικός σε συνεργείο, έτοιμος για εργασία"
-                width={1200}
-                height={1408}
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <ServiceCloud />
             <div className="absolute -bottom-6 left-6 right-6 rounded-2xl border border-white/10 bg-surface/95 p-5 backdrop-blur sm:right-auto sm:w-72">
               <div className="flex items-center gap-1 text-primary">
                 {Array.from({ length: 5 }).map((_, i) => (
