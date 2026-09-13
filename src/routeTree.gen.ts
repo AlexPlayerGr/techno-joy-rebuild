@@ -9,9 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SinergatisRouteImport } from './routes/sinergatis'
 import { Route as ProsforesRouteImport } from './routes/prosfores'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SinergatisRoute = SinergatisRouteImport.update({
+  id: '/sinergatis',
+  path: '/sinergatis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProsforesRoute = ProsforesRouteImport.update({
   id: '/prosfores',
   path: '/prosfores',
@@ -26,31 +32,42 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/prosfores': typeof ProsforesRoute
+  '/sinergatis': typeof SinergatisRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/prosfores': typeof ProsforesRoute
+  '/sinergatis': typeof SinergatisRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/prosfores': typeof ProsforesRoute
+  '/sinergatis': typeof SinergatisRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/prosfores'
+  fullPaths: '/' | '/prosfores' | '/sinergatis'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/prosfores'
-  id: '__root__' | '/' | '/prosfores'
+  to: '/' | '/prosfores' | '/sinergatis'
+  id: '__root__' | '/' | '/prosfores' | '/sinergatis'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ProsforesRoute: typeof ProsforesRoute
+  SinergatisRoute: typeof SinergatisRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sinergatis': {
+      id: '/sinergatis'
+      path: '/sinergatis'
+      fullPath: '/sinergatis'
+      preLoaderRoute: typeof SinergatisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/prosfores': {
       id: '/prosfores'
       path: '/prosfores'
@@ -71,6 +88,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProsforesRoute: ProsforesRoute,
+  SinergatisRoute: SinergatisRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
