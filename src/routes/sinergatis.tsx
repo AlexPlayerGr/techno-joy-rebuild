@@ -97,7 +97,7 @@ function Sinergatis() {
           name,
           phone,
           email,
-          experience,
+          dob: dob ? format(dob, "dd/MM/yyyy") : "",
           notes,
         }),
       });
