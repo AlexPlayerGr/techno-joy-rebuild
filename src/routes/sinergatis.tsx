@@ -221,18 +221,30 @@ function Sinergatis() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="area" className="mb-2 block text-sm font-medium">
-                      Περιοχή δραστηριότητας
-                    </label>
-                    <input
-                      id="area"
-                      type="text"
-                      required
-                      value={area}
-                      onChange={(e) => setArea(e.target.value)}
-                      placeholder="π.χ. Αθήνα, Πειραιάς"
-                      className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
-                    />
+                    <label className="mb-2 block text-sm font-medium">Ημερομηνία γέννησης</label>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button
+                          variant="outline"
+                          className={cn(
+                            "h-12 w-full justify-start rounded-xl border-border bg-background px-4 text-left font-normal text-foreground hover:bg-accent",
+                            !dob && "text-muted-foreground"
+                          )}
+                        >
+                          <CalendarIcon className="mr-2 h-4 w-4" />
+                          {dob ? format(dob, "dd/MM/yyyy") : <span>Επιλέξτε ημερομηνία</span>}
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={dob}
+                          onSelect={setDob}
+                          initialFocus
+                          className={cn("p-3 pointer-events-auto")}
+                        />
+                      </PopoverContent>
+                    </Popover>
                   </div>
                   <div>
                     <label htmlFor="name" className="mb-2 block text-sm font-medium">
