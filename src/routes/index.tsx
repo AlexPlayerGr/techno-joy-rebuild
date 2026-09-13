@@ -581,7 +581,13 @@ function Index() {
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               {services.slice(0, 5).map((s) => (
                 <li key={s.label}>
-                  <a href="#services" className="transition hover:text-primary">{s.label}</a>
+                  <button
+                    type="button"
+                    onClick={() => selectService(s.label)}
+                    className="transition hover:text-primary"
+                  >
+                    {s.label}
+                  </button>
                 </li>
               ))}
             </ul>
