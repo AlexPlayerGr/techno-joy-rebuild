@@ -1,6 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, BadgeCheck, Phone, Wrench } from "lucide-react";
+import { format } from "date-fns";
+import { ArrowLeft, ArrowRight, BadgeCheck, CalendarIcon, Phone, Wrench } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 export const Route = createFileRoute("/sinergatis")({
   head: () => ({
@@ -69,7 +75,7 @@ function Sinergatis() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [experience, setExperience] = useState("");
+  const [dob, setDob] = useState<Date | undefined>();
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -91,7 +97,7 @@ function Sinergatis() {
           name,
           phone,
           email,
-          experience,
+          dob: dob ? format(dob, "dd/MM/yyyy") : "",
           notes,
         }),
       });
@@ -103,7 +109,7 @@ function Sinergatis() {
       setName("");
       setPhone("");
       setEmail("");
-      setExperience("");
+      setDob(undefined);
       setNotes("");
     } catch {
       setError("Κάτι πήγε στραβά. Δοκιμάστε ξανά ή καλέστε μας στο 6934019617.");
@@ -215,18 +221,30 @@ function Sinergatis() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="area" className="mb-2 block text-sm font-medium">
-                      Περιοχή δραστηριότητας
-                    </label>
-                    <input
-                      id="area"
-                      type="text"
-                      required
-                      value={area}
-                      onChange={(e) => setArea(e.target.value)}
-                      placeholder="π.χ. Αθήνα, Πειραιάς"
-                      className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
-                    />
+                    <label className="mb-2 block text-sm font-medium">Ημερομηνία γέννησης</label>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button
+                          variant="outline"
+                          className={cn(
+                            "h-12 w-full justify-start rounded-xl border-border bg-background px-4 text-left font-normal text-foreground hover:bg-accent",
+                            !dob && "text-muted-foreground"
+                          )}
+                        >
+                          <CalendarIcon className="mr-2 h-4 w-4" />
+                          {dob ? format(dob, "dd/MM/yyyy") : <span>Επιλέξτε ημερομηνία</span>}
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={dob}
+                          onSelect={setDob}
+                          initialFocus
+                          className={cn("p-3 pointer-events-auto")}
+                        />
+                      </PopoverContent>
+                    </Popover>
                   </div>
                   <div>
                     <label htmlFor="name" className="mb-2 block text-sm font-medium">
@@ -270,15 +288,16 @@ function Sinergatis() {
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label htmlFor="experience" className="mb-2 block text-sm font-medium">
-                      Χρόνια εμπειρίας
+                    <label htmlFor="area" className="mb-2 block text-sm font-medium">
+                      Περιοχή δραστηριότητας
                     </label>
                     <input
-                      id="experience"
+                      id="area"
                       type="text"
-                      value={experience}
-                      onChange={(e) => setExperience(e.target.value)}
-                      placeholder="π.χ. 10 χρόνια"
+                      required
+                      value={area}
+                      onChange={(e) => setArea(e.target.value)}
+                      placeholder="π.χ. Αθήνα, Πειραιάς"
                       className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
                     />
                   </div>
