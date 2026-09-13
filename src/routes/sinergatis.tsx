@@ -309,11 +309,11 @@ function Sinergatis() {
                     </label>
                     <textarea
                       id="notes"
-                      rows={4}
+                      rows={6}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Περιγράψτε την εμπειρία σας, τις εργασίες που αναλαμβάνετε και οτιδήποτε άλλο θεωρείτε χρήσιμο..."
-                      className="w-full resize-none rounded-xl border border-border bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                      className="min-h-[160px] w-full resize-none rounded-xl border border-border bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
                     />
                   </div>
                 </div>
