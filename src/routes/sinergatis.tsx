@@ -288,15 +288,16 @@ function Sinergatis() {
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label htmlFor="experience" className="mb-2 block text-sm font-medium">
-                      Χρόνια εμπειρίας
+                    <label htmlFor="area" className="mb-2 block text-sm font-medium">
+                      Περιοχή δραστηριότητας
                     </label>
                     <input
-                      id="experience"
+                      id="area"
                       type="text"
-                      value={experience}
-                      onChange={(e) => setExperience(e.target.value)}
-                      placeholder="π.χ. 10 χρόνια"
+                      required
+                      value={area}
+                      onChange={(e) => setArea(e.target.value)}
+                      placeholder="π.χ. Αθήνα, Πειραιάς"
                       className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
                     />
                   </div>
