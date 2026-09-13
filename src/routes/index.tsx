@@ -214,6 +214,7 @@ function ServiceCloud({ onSelect }: { onSelect: (label: string) => void }) {
 function Index() {
   const [service, setService] = useState<string>("");
   const [area, setArea] = useState<string>("");
+  const [menuOpen, setMenuOpen] = useState(false);
   const serviceRef = useRef<HTMLTextAreaElement>(null);
   const navigate = useNavigate();
 
