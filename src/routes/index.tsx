@@ -10,7 +10,7 @@ import {
   RectangleHorizontal, PanelTop, DoorOpen, Plug, Droplets, Ruler, Sofa, Frame,
   Paintbrush, Palette, Thermometer, LayoutGrid, Fuel, Umbrella, Construction,
   Wrench, Phone, Mail, MapPin, ArrowRight, ShieldCheck, BadgeCheck,
-  Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles, X,
+  Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles, X, Menu,
 } from "lucide-react";
 
 
@@ -185,7 +185,7 @@ function Logo({
         {menuOpen ? (
           <X className="h-4.5 w-4.5" strokeWidth={2.2} />
         ) : (
-          <Wrench className="h-4.5 w-4.5" strokeWidth={2.2} />
+          <Menu className="h-4.5 w-4.5" strokeWidth={2.2} />
         )}
       </button>
       <a
