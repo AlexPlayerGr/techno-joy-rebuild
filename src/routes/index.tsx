@@ -198,6 +198,13 @@ function Logo({
       >
         24<span className="text-primary">oresmastoremata</span>
       </a>
+      <a
+        href="tel:6934019617"
+        className="mx-auto inline-flex items-center gap-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:hidden"
+      >
+        <Phone className="h-4 w-4 text-primary" strokeWidth={2} />
+        6934019617
+      </a>
     </div>
   );
 }
@@ -297,13 +304,6 @@ function Index() {
           <div className="flex items-center gap-2 sm:gap-3">
             <a href="tel:6934019617" className="hidden text-base font-semibold text-foreground transition hover:text-primary sm:block">
               6934019617
-            </a>
-            <a
-              href="tel:6934019617"
-              aria-label="Κλήση 6934019617"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground transition hover:opacity-90 sm:hidden"
-            >
-              <Phone className="h-4.5 w-4.5" strokeWidth={2.2} />
             </a>
             <Link
               to="/prosfores"
