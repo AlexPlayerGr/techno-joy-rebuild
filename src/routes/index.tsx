@@ -293,7 +293,7 @@ function Index() {
               <br />
               χωρίς ρίσκο και χωρίς εκπλήξεις.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-foreground/70">
+            <p className="mt-6 hidden max-w-xl text-lg leading-relaxed text-ink-foreground/70 lg:block">
                Περιγράψτε την εργασία σας ή καλεσετέ μας και λάβετε συγκρίσιμες προσφορές από επαγγελματίες
               που έχουμε ελέγξει έναν προς έναν. Εσείς αποφασίζετε ήρεμα.
             </p>
@@ -367,7 +367,7 @@ function Index() {
             </ul>
           </div>
 
-          <div className="relative">
+          <div className="relative hidden lg:block">
             <ServiceCloud onSelect={selectService} />
             <div className="absolute -bottom-12 left-6 right-6 rounded-2xl border border-white/10 bg-surface/95 p-5 backdrop-blur sm:right-auto sm:w-72">
               <div className="flex items-center gap-1 text-primary">
