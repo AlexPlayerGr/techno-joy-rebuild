@@ -317,15 +317,6 @@ function Index() {
             >
               Ζήτησε τεχνικό
             </Link>
-            <button
-              type="button"
-              onClick={() => setMenuOpen((o) => !o)}
-              aria-label={menuOpen ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
-              aria-expanded={menuOpen}
-              className="grid h-9 w-9 place-items-center rounded-lg border border-border text-foreground transition hover:bg-accent lg:hidden"
-            >
-              {menuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
-            </button>
           </div>
         </div>
         {menuOpen && (
