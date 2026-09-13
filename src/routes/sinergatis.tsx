@@ -75,7 +75,7 @@ function Sinergatis() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [experience, setExperience] = useState("");
+  const [dob, setDob] = useState<Date | undefined>();
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
