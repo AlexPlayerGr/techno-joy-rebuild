@@ -164,14 +164,26 @@ const faqs = [
 function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
   const text = tone === "light" ? "text-ink" : "text-ink-foreground";
   return (
-    <a href="#top" className={`flex items-center gap-2.5 ${text}`}>
-      <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground">
+    <div className={`flex items-center gap-2.5 ${text}`}>
+      <a
+        href="#top"
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground"
+      >
         <Wrench className="h-4.5 w-4.5" strokeWidth={2.2} />
-      </span>
-      <span className="font-display text-base font-semibold tracking-tight sm:text-lg">
+      </a>
+      <a
+        href="#top"
+        className="hidden font-display text-base font-semibold tracking-tight sm:inline sm:text-lg"
+      >
         24<span className="text-primary">oresmastoremata</span>
-      </span>
-    </a>
+      </a>
+      <a
+        href="tel:6934019617"
+        className="inline font-display text-base font-semibold tracking-tight text-foreground sm:hidden"
+      >
+        6934019617
+      </a>
+    </div>
   );
 }
 
