@@ -109,7 +109,7 @@ function Sinergatis() {
       setName("");
       setPhone("");
       setEmail("");
-      setExperience("");
+      setDob(undefined);
       setNotes("");
     } catch {
       setError("Κάτι πήγε στραβά. Δοκιμάστε ξανά ή καλέστε μας στο 6934019617.");
