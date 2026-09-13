@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { format } from "date-fns";
-import { ArrowLeft, ArrowRight, BadgeCheck, CalendarIcon, Phone, Wrench } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, Phone, Wrench } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -231,7 +231,6 @@ function Sinergatis() {
                             !dob && "text-muted-foreground"
                           )}
                         >
-                          <CalendarIcon className="mr-2 h-4 w-4" />
                           {dob ? format(dob, "dd/MM/yyyy") : <span>Επιλέξτε ημερομηνία</span>}
                         </Button>
                       </PopoverTrigger>
@@ -241,6 +240,9 @@ function Sinergatis() {
                           selected={dob}
                           onSelect={setDob}
                           initialFocus
+                          captionLayout="dropdown"
+                          fromYear={1940}
+                          toYear={new Date().getFullYear()}
                           className={cn("p-3 pointer-events-auto")}
                         />
                       </PopoverContent>
