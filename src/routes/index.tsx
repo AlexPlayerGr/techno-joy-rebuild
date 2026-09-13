@@ -172,7 +172,7 @@ function Logo({
 }) {
   const text = tone === "light" ? "text-ink" : "text-ink-foreground";
   return (
-    <div className={`flex items-center gap-2.5 ${text}`}>
+    <div className={`relative flex items-center gap-2.5 ${text}`}>
       <button
         type="button"
         onClick={onMenuToggle}
@@ -200,7 +200,7 @@ function Logo({
       </a>
       <a
         href="tel:6934019617"
-        className="mx-auto inline-flex items-center gap-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:hidden"
+        className="absolute left-1/2 top-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:hidden"
       >
         <Phone className="h-4 w-4 text-primary" strokeWidth={2} />
         6934019617
