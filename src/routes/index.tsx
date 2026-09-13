@@ -10,7 +10,7 @@ import {
   RectangleHorizontal, PanelTop, DoorOpen, Plug, Droplets, Ruler, Sofa, Frame,
   Paintbrush, Palette, Thermometer, LayoutGrid, Fuel, Umbrella, Construction,
   Wrench, Phone, Mail, MapPin, ArrowRight, ShieldCheck, BadgeCheck,
-  Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles,
+  Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles, Menu, X,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
