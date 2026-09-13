@@ -202,7 +202,7 @@ function Logo({
       </a>
       <a
         href="tel:6934019617"
-        className="mx-auto inline-flex items-center gap-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:hidden"
+        className="ml-auto inline-flex items-center gap-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:hidden"
       >
         <img
           src={phoneIconAsset.url}
