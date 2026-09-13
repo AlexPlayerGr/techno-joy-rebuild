@@ -168,7 +168,7 @@ function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
       <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground">
         <Wrench className="h-4.5 w-4.5" strokeWidth={2.2} />
       </span>
-      <span className="font-display text-lg font-semibold tracking-tight">
+      <span className="font-display text-base font-semibold tracking-tight sm:text-lg">
         24<span className="text-primary">oresmastoremata</span>
       </span>
     </a>
