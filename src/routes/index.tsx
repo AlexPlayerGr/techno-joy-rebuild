@@ -12,6 +12,8 @@ import {
   Wrench, Phone, Mail, MapPin, ArrowRight, ShieldCheck, BadgeCheck,
   Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles, X,
 } from "lucide-react";
+import phoneIconAsset from "@/assets/phone_icon_button.png.asset.json";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -202,7 +204,11 @@ function Logo({
         href="tel:6934019617"
         className="mx-auto inline-flex items-center gap-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:hidden"
       >
-        <Phone className="h-4 w-4 text-primary" strokeWidth={2} />
+        <img
+          src={phoneIconAsset.url}
+          alt=""
+          className="h-5 w-5 rounded-md object-contain"
+        />
         6934019617
       </a>
     </div>
