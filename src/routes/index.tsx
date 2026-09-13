@@ -152,6 +152,40 @@ function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
   );
 }
 
+function ServiceCloud() {
+  const featured = [
+    services[0], services[1], services[2], services[3], services[4], services[5],
+    services[6], services[7], services[8], services[9], services[10], services[11],
+    services[12], services[13], services[14],
+  ];
+  return (
+    <div className="relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-surface p-6 sm:p-8">
+      <div className="mb-5">
+        <p className="font-title text-base font-bold uppercase tracking-[0.18em] text-primary">ΥΠΗΡΕΣΙΕΣ</p>
+        <p className="mt-1 text-sm text-ink-foreground/60">Διάφορες ειδικότητες, ένα σημείο αναφοράς.</p>
+      </div>
+      <div className="grid flex-1 grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4">
+        {featured.map((s, i) => {
+          const Icon = s.icon;
+          const delay = `${i * 40}ms`;
+          return (
+            <div
+              key={s.label}
+              className="animate-fade-in-up group flex flex-col items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-center transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10 sm:p-4"
+              style={{ animationDelay: delay, opacity: 0 }}
+            >
+              <Icon className="h-6 w-6 text-primary sm:h-7 sm:w-7" strokeWidth={1.8} />
+              <span className="text-[10px] font-medium leading-tight text-ink-foreground/80 sm:text-xs">{s.label}</span>
+            </div>
+          );
+        })}
+      </div>
+      <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-primary/5 blur-3xl" />
+    </div>
+  );
+}
+
 function Index() {
   const [service, setService] = useState<string>("");
   const [area, setArea] = useState<string>("");
