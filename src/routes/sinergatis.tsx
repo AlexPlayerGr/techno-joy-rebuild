@@ -231,7 +231,6 @@ function Sinergatis() {
                             !dob && "text-muted-foreground"
                           )}
                         >
-                          <CalendarIcon className="mr-2 h-4 w-4" />
                           {dob ? format(dob, "dd/MM/yyyy") : <span>Επιλέξτε ημερομηνία</span>}
                         </Button>
                       </PopoverTrigger>
