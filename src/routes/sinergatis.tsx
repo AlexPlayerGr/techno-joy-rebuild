@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { format } from "date-fns";
-import { ArrowLeft, ArrowRight, BadgeCheck, Phone, Wrench } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, Menu, Phone, Wrench, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -62,7 +62,7 @@ function Logo() {
       <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground">
         <Wrench className="h-4.5 w-4.5" strokeWidth={2.2} />
       </span>
-      <span className="font-display text-lg font-semibold tracking-tight">
+      <span className="font-display text-base font-semibold tracking-tight sm:text-lg">
         24<span className="text-primary">oresmastoremata</span>
       </span>
     </Link>
@@ -70,6 +70,7 @@ function Logo() {
 }
 
 function Sinergatis() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [specialty, setSpecialty] = useState("");
   const [area, setArea] = useState("");
   const [name, setName] = useState("");
@@ -122,7 +123,7 @@ function Sinergatis() {
     <div className="min-h-screen bg-background text-foreground">
       {/* HEADER */}
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
           <Logo />
           <nav className="hidden flex-1 items-center justify-center gap-8 text-sm font-medium text-muted-foreground lg:flex">
             <Link to="/" hash="how" className="whitespace-nowrap transition hover:text-foreground">
@@ -138,7 +139,14 @@ function Sinergatis() {
               Ερωτήσεις
             </Link>
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a
+              href="tel:6934019617"
+              aria-label="Κλήση στο 6934019617"
+              className="grid h-9 w-9 place-items-center rounded-full border border-border bg-accent text-primary transition hover:bg-primary hover:text-primary-foreground sm:hidden"
+            >
+              <Phone className="h-4 w-4" strokeWidth={2} />
+            </a>
             <a
               href="tel:6934019617"
               className="hidden text-base font-semibold text-foreground transition hover:text-primary sm:block"
@@ -147,12 +155,41 @@ function Sinergatis() {
             </a>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-accent"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs font-semibold text-foreground transition hover:bg-accent sm:px-4 sm:py-2.5 sm:text-sm"
             >
               <ArrowLeft className="h-4 w-4" /> Αρχική
             </Link>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label={menuOpen ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
+              aria-expanded={menuOpen}
+              className="grid h-9 w-9 place-items-center rounded-lg border border-border text-foreground transition hover:bg-accent lg:hidden"
+            >
+              {menuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
+            </button>
           </div>
         </div>
+        {menuOpen && (
+          <nav className="border-t border-border/70 bg-background px-6 py-3 lg:hidden">
+            {[
+              { hash: "how", label: "Πώς λειτουργεί" },
+              { hash: "services", label: "Υπηρεσίες" },
+              { hash: "trust", label: "Εγγύηση" },
+              { hash: "faq", label: "Ερωτήσεις" },
+            ].map((l) => (
+              <Link
+                key={l.hash}
+                to="/"
+                hash={l.hash}
+                onClick={() => setMenuOpen(false)}
+                className="block border-b border-border/50 py-3.5 text-base font-medium text-foreground transition last:border-0 hover:text-primary"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+        )}
       </header>
 
       {/* HERO */}

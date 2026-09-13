@@ -10,7 +10,7 @@ import {
   RectangleHorizontal, PanelTop, DoorOpen, Plug, Droplets, Ruler, Sofa, Frame,
   Paintbrush, Palette, Thermometer, LayoutGrid, Fuel, Umbrella, Construction,
   Wrench, Phone, Mail, MapPin, ArrowRight, ShieldCheck, BadgeCheck,
-  Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles,
+  Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles, Menu, X,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -168,7 +168,7 @@ function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
       <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground">
         <Wrench className="h-4.5 w-4.5" strokeWidth={2.2} />
       </span>
-      <span className="font-display text-lg font-semibold tracking-tight">
+      <span className="font-display text-base font-semibold tracking-tight sm:text-lg">
         24<span className="text-primary">oresmastoremata</span>
       </span>
     </a>
@@ -214,6 +214,7 @@ function ServiceCloud({ onSelect }: { onSelect: (label: string) => void }) {
 function Index() {
   const [service, setService] = useState<string>("");
   const [area, setArea] = useState<string>("");
+  const [menuOpen, setMenuOpen] = useState(false);
   const serviceRef = useRef<HTMLTextAreaElement>(null);
   const navigate = useNavigate();
 
@@ -258,7 +259,7 @@ function Index() {
     <div id="top" className="min-h-screen bg-background text-foreground">
       {/* HEADER */}
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
           <Logo />
           <nav className="hidden flex-1 items-center justify-center gap-8 text-sm font-medium text-muted-foreground lg:flex">
             <a href="#how" className="whitespace-nowrap transition hover:text-foreground">Πώς λειτουργεί</a>
@@ -266,18 +267,53 @@ function Index() {
             <a href="#trust" className="whitespace-nowrap transition hover:text-foreground">Εγγύηση</a>
             <a href="#faq" className="whitespace-nowrap transition hover:text-foreground">Ερωτήσεις</a>
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a
+              href="tel:6934019617"
+              aria-label="Κλήση στο 6934019617"
+              className="grid h-9 w-9 place-items-center rounded-full border border-border bg-accent text-primary transition hover:bg-primary hover:text-primary-foreground sm:hidden"
+            >
+              <Phone className="h-4 w-4" strokeWidth={2} />
+            </a>
             <a href="tel:6934019617" className="hidden text-base font-semibold text-foreground transition hover:text-primary sm:block">
               6934019617
             </a>
             <Link
               to="/prosfores"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition hover:opacity-90 sm:px-4 sm:py-2.5 sm:text-sm"
             >
               Ζήτησε τεχνικό
             </Link>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label={menuOpen ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
+              aria-expanded={menuOpen}
+              className="grid h-9 w-9 place-items-center rounded-lg border border-border text-foreground transition hover:bg-accent lg:hidden"
+            >
+              {menuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
+            </button>
           </div>
         </div>
+        {menuOpen && (
+          <nav className="border-t border-border/70 bg-background px-6 py-3 lg:hidden">
+            {[
+              { href: "#how", label: "Πώς λειτουργεί" },
+              { href: "#services", label: "Υπηρεσίες" },
+              { href: "#trust", label: "Εγγύηση" },
+              { href: "#faq", label: "Ερωτήσεις" },
+            ].map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setMenuOpen(false)}
+                className="block border-b border-border/50 py-3.5 text-base font-medium text-foreground transition last:border-0 hover:text-primary"
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       {/* HERO */}
