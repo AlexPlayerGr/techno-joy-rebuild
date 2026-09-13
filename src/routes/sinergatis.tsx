@@ -291,7 +291,7 @@ function Sinergatis() {
                   </div>
                   <div className="sm:col-span-2">
                     <label htmlFor="area" className="mb-2 block text-sm font-medium">
-                      Περιοχή δραστηριότητας
+                      Περιοχή δραστηριότητας (Μπορείτε να γράψετε παραπάνω από μία)
                     </label>
                     <input
                       id="area"
