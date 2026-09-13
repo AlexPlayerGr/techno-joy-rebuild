@@ -207,7 +207,7 @@ function Logo({
         <img
           src={phoneIconAsset.url}
           alt=""
-          className="h-5 w-5 rounded-md object-contain"
+          className="h-9 w-9 rounded-lg object-contain"
         />
         6934019617
       </a>
