@@ -12,7 +12,7 @@ import {
   Wrench, Phone, Mail, MapPin, ArrowRight, ShieldCheck, BadgeCheck,
   Receipt, Clock, Star, Search, MessageSquareQuote, Sparkles, X,
 } from "lucide-react";
-import phoneIconAsset from "@/assets/phone_icon_button.png.asset.json";
+
 
 
 export const Route = createFileRoute("/")({
@@ -174,7 +174,7 @@ function Logo({
 }) {
   const text = tone === "light" ? "text-ink" : "text-ink-foreground";
   return (
-    <div className={`flex items-center gap-2.5 ${text}`}>
+    <div className={`flex flex-1 items-center gap-2.5 lg:flex-initial ${text}`}>
       <button
         type="button"
         onClick={onMenuToggle}
@@ -196,20 +196,9 @@ function Logo({
       </a>
       <a
         href="#top"
-        className="hidden font-display text-base font-semibold tracking-tight sm:inline sm:text-lg"
+        className="mx-auto font-display text-base font-semibold tracking-tight sm:text-lg lg:mx-0"
       >
         24<span className="text-primary">oresmastoremata</span>
-      </a>
-      <a
-        href="tel:6934019617"
-        className="ml-auto inline-flex items-center gap-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:hidden"
-      >
-        <img
-          src={phoneIconAsset.url}
-          alt=""
-          className="h-9 w-9 rounded-lg object-contain"
-        />
-        6934019617
       </a>
     </div>
   );
