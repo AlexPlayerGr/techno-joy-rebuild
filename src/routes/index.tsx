@@ -48,7 +48,7 @@ const services = [
   { icon: PanelTop, label: "Ρολά" },
   { icon: DoorOpen, label: "Γκαραζόπορτες" },
   { icon: Plug, label: "Ηλεκτρολογικά" },
-  { icon: Droplets, label: "Υδραυλικά" },
+  { icon: Droplets, label: "Ανακαινίσεις" },
   { icon: Ruler, label: "Ξυλουργικά" },
   { icon: Sofa, label: "Συναρμολογήσεις επίπλων" },
   { icon: Frame, label: "Τζάμας" },
