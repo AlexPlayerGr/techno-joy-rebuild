@@ -200,8 +200,9 @@ function Logo({
       </a>
       <a
         href="tel:6934019617"
-        className="inline font-display text-base font-semibold tracking-tight text-foreground sm:hidden"
+        className="inline-flex items-center gap-1.5 font-display text-base font-semibold tracking-tight text-foreground sm:hidden"
       >
+        <Phone className="h-4 w-4 text-primary" strokeWidth={2} />
         6934019617
       </a>
     </div>
