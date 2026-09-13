@@ -362,7 +362,7 @@ function Index() {
           </div>
 
           <div className="relative">
-            <ServiceCloud />
+            <ServiceCloud onSelect={selectService} />
             <div className="absolute -bottom-12 left-6 right-6 rounded-2xl border border-white/10 bg-surface/95 p-5 backdrop-blur sm:right-auto sm:w-72">
               <div className="flex items-center gap-1 text-primary">
                 {Array.from({ length: 5 }).map((_, i) => (
