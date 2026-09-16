@@ -240,12 +240,21 @@ function ServiceCloud({ onSelect }: { onSelect: (label: string) => void }) {
   );
 }
 
+const normalize = (v: string) =>
+  v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
 function Index() {
   const [service, setService] = useState<string>("");
   const [area, setArea] = useState<string>("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [suggestOpen, setSuggestOpen] = useState(false);
   const serviceRef = useRef<HTMLTextAreaElement>(null);
   const navigate = useNavigate();
+
+  const suggestions = services
+    .filter((s) => !service.trim() || normalize(s.label).includes(normalize(service.trim())))
+    .slice(0, 6);
+
 
   const resizeService = () => {
     const el = serviceRef.current;
