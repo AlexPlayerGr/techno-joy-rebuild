@@ -275,11 +275,13 @@ function Index() {
 
   const selectService = (label: string) => {
     setService(label);
+    setSuggestOpen(false);
     const params = new URLSearchParams(window.location.search);
     params.set("service", label);
     window.history.replaceState({}, "", `${window.location.pathname}?${params}`);
     document.getElementById("request")?.scrollIntoView({ behavior: "smooth" });
   };
+
 
   const clearService = () => {
     setService("");
