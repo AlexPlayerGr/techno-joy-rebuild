@@ -359,31 +359,72 @@ function Index() {
             </p>
 
             <div className="mt-9 grid gap-2 rounded-2xl border border-white/10 bg-surface p-2 sm:grid-cols-[1.8fr_0.55fr_auto]">
-              <div className="relative">
-                {service ? (
-                  <div data-service-chip className="flex min-h-12 items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 px-3 py-2 text-ink-foreground">
-                    <span className="flex-1 whitespace-normal break-words text-sm font-medium">{service}</span>
-                    <button
-                      type="button"
-                      onClick={clearService}
-                      aria-label="Αφαίρεση επιλεγμένης υπηρεσίας"
-                      className="rounded p-0.5 text-ink-foreground/70 transition hover:bg-primary/20 hover:text-ink-foreground"
-                    >
-                      ×
-                    </button>
-                  </div>
-                ) : (
-                  <textarea
-                    ref={serviceRef}
-                    rows={1}
-                    value={service}
-                    onChange={(e) => setService(e.target.value)}
-                    aria-label="Είδος εργασίας"
-                    placeholder="Τι είδους εργασίας χρειάζεστε;"
-                    className="min-h-12 w-full resize-none overflow-hidden rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-sm text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
-                  />
+              <div
+                className="relative"
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node)) setSuggestOpen(false);
+                }}
+              >
+                <textarea
+                  ref={serviceRef}
+                  rows={1}
+                  value={service}
+                  onChange={(e) => {
+                    setService(e.target.value);
+                    setSuggestOpen(true);
+                  }}
+                  onFocus={() => setSuggestOpen(true)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") setSuggestOpen(false);
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      setSuggestOpen(false);
+                    }
+                  }}
+                  aria-label="Είδος εργασίας"
+                  autoComplete="off"
+                  placeholder="Τι είδους εργασίας χρειάζεστε;"
+                  className="min-h-12 w-full resize-none overflow-hidden rounded-xl border border-white/10 bg-white/5 py-3 pl-3 pr-9 text-sm text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+                />
+                {service && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearService();
+                      setSuggestOpen(false);
+                      serviceRef.current?.focus();
+                    }}
+                    aria-label="Καθαρισμός πεδίου"
+                    className="absolute right-2 top-3 rounded p-1 text-ink-foreground/50 transition hover:bg-white/10 hover:text-ink-foreground"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+                {suggestOpen && suggestions.length > 0 && (
+                  <ul className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 max-h-64 overflow-auto rounded-xl border border-white/10 bg-surface p-1 shadow-xl">
+                    {suggestions.map((s) => {
+                      const Icon = s.icon;
+                      return (
+                        <li key={s.label}>
+                          <button
+                            type="button"
+                            onMouseDown={(e) => e.preventDefault()}
+                            onClick={() => {
+                              setService(s.label);
+                              setSuggestOpen(false);
+                            }}
+                            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-sm text-ink-foreground/85 transition hover:bg-primary/10 hover:text-ink-foreground"
+                          >
+                            <Icon className="h-4 w-4 shrink-0 text-primary" strokeWidth={1.8} />
+                            {s.label}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 )}
               </div>
+
               <input
                 type="text"
                 value={area}
