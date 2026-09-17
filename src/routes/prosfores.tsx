@@ -2,6 +2,33 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, BadgeCheck, Menu, Phone, Wrench, X } from "lucide-react";
 
+const SERVICE_OPTIONS = [
+  "Αλουμινάς", "Ρολά", "Γκαραζόπορτες", "Ηλεκτρολογικά", "Ανακαινίσεις",
+  "Ξυλουργικά", "Συναρμολογήσεις επίπλων", "Τζάμας", "Υδραυλικά",
+  "Ελαιοχρωματισμοί", "Θερμοπρόσοψη", "Πατωματζήδες - πλακάκια",
+  "Φυσικό αέριο", "Μονώσεις", "Αλουμινοκατασκευές",
+];
+
+const AREA_OPTIONS = [
+  "Αθήνα", "Βύρωνας", "Γαλάτσι", "Δάφνη - Υμηττός", "Ζωγράφου", "Ηλιούπολη",
+  "Καισαριανή", "Νέα Φιλαδέλφεια", "Νέα Χαλκηδόνα", "Αγία Παρασκευή",
+  "Αμαρούσιο", "Μαρούσι", "Βριλήσσια", "Ηράκλειο", "Κηφισιά", "Λυκόβρυση",
+  "Πεύκη", "Μεταμόρφωση", "Νέα Ιωνία", "Παπάγου", "Χολαργός", "Πεντέλη",
+  "Φιλοθέη", "Ψυχικό", "Χαλάνδρι", "Άγιος Δημήτριος", "Άλιμος", "Γλυφάδα",
+  "Ελληνικό", "Αργυρούπολη", "Καλλιθέα", "Μοσχάτο - Ταύρος", "Νέα Σμύρνη",
+  "Παλαιό Φάληρο", "Αγία Βαρβάρα", "Άγιοι Ανάργυροι", "Καματερό",
+  "Αιγάλεω", "Ίλιον", "Περιστέρι", "Πετρούπολη", "Χαϊδάρι", "Πειραιάς",
+  "Κερατσίνι", "Δραπετσώνα", "Κορυδαλλός", "Νίκαια", "Άγιος Ιωάννης Ρέντης",
+  "Πέραμα", "Αχαρνές", "Μενίδι", "Βάρη", "Βούλα", "Βουλιαγμένη",
+  "Διόνυσος", "Κρωπία", "Κορωπί", "Λαυρεωτική", "Μαραθώνας",
+  "Μαρκόπουλο Μεσογαίας", "Παιανία", "Παλλήνη", "Ραφήνα", "Πικέρμι",
+  "Σαρωνικός", "Σπάτα", "Αρτέμιδα", "Ωρωπός", "Ασπρόπυργος", "Ελευσίνα",
+  "Μάνδρα - Ειδυλλία", "Μέγαρα", "Φυλή", "Άνω Λιόσια", "Ζεφύρι", "Χασιά",
+];
+
+const normalize = (v: string) =>
+  v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
 export const Route = createFileRoute("/prosfores")({
   head: () => ({
     meta: [
@@ -54,6 +81,16 @@ function Prosfores() {
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [serviceSuggestOpen, setServiceSuggestOpen] = useState(false);
+  const [areaSuggestOpen, setAreaSuggestOpen] = useState(false);
+
+  const serviceSuggestions = SERVICE_OPTIONS
+    .filter((s) => !service.trim() || normalize(s).includes(normalize(service.trim())))
+    .slice(0, 6);
+
+  const areaSuggestions = AREA_OPTIONS
+    .filter((a) => !area.trim() || normalize(a).includes(normalize(area.trim())))
+    .slice(0, 6);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -222,29 +259,131 @@ function Prosfores() {
                     <label htmlFor="service" className="mb-2 block text-sm font-medium">
                       Είδος εργασίας
                     </label>
-                    <input
-                      id="service"
-                      type="text"
-                      required
-                      value={service}
-                      onChange={(e) => setService(e.target.value)}
-                      placeholder="π.χ. Υδραυλικά, Ηλεκτρολογικά, Ανακαίνιση"
-                      className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
-                    />
+                    <div
+                      className="relative"
+                      onBlur={(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget as Node)) setServiceSuggestOpen(false);
+                      }}
+                    >
+                      <input
+                        id="service"
+                        type="text"
+                        required
+                        value={service}
+                        onChange={(e) => {
+                          setService(e.target.value);
+                          setServiceSuggestOpen(true);
+                        }}
+                        onFocus={() => setServiceSuggestOpen(true)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Escape") setServiceSuggestOpen(false);
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            setServiceSuggestOpen(false);
+                          }
+                        }}
+                        autoComplete="off"
+                        placeholder="π.χ. Υδραυλικά, Ηλεκτρολογικά, Ανακαίνιση"
+                        className="h-12 w-full rounded-xl border border-border bg-background pr-10 pl-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                      />
+                      {service && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setService("");
+                            setServiceSuggestOpen(false);
+                          }}
+                          aria-label="Καθαρισμός πεδίου"
+                          className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-muted-foreground/60 transition hover:bg-accent hover:text-foreground"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                      {serviceSuggestOpen && serviceSuggestions.length > 0 && (
+                        <ul className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 max-h-64 overflow-auto rounded-xl border border-border bg-card p-1 shadow-xl">
+                          {serviceSuggestions.map((s) => (
+                            <li key={s}>
+                              <button
+                                type="button"
+                                onMouseDown={(e) => e.preventDefault()}
+                                onClick={() => {
+                                  setService(s);
+                                  setServiceSuggestOpen(false);
+                                }}
+                                className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-foreground/85 transition hover:bg-primary/10 hover:text-foreground"
+                              >
+                                {s}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label htmlFor="area" className="mb-2 block text-sm font-medium">
                       Περιοχή
                     </label>
-                    <input
-                      id="area"
-                      type="text"
-                      required
-                      value={area}
-                      onChange={(e) => setArea(e.target.value)}
-                      placeholder="π.χ. Αθήνα, Πειραιάς"
-                      className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
-                    />
+                    <div
+                      className="relative"
+                      onBlur={(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget as Node)) setAreaSuggestOpen(false);
+                      }}
+                    >
+                      <input
+                        id="area"
+                        type="text"
+                        required
+                        value={area}
+                        onChange={(e) => {
+                          setArea(e.target.value);
+                          setAreaSuggestOpen(true);
+                        }}
+                        onFocus={() => setAreaSuggestOpen(true)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Escape") setAreaSuggestOpen(false);
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            setAreaSuggestOpen(false);
+                          }
+                        }}
+                        autoComplete="off"
+                        placeholder="π.χ. Αθήνα, Πειραιάς"
+                        className="h-12 w-full rounded-xl border border-border bg-background pr-10 pl-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
+                      />
+                      {area && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setArea("");
+                            setAreaSuggestOpen(false);
+                          }}
+                          aria-label="Καθαρισμός περιοχής"
+                          className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-muted-foreground/60 transition hover:bg-accent hover:text-foreground"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                      {areaSuggestOpen && areaSuggestions.length > 0 && (
+                        <ul className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 max-h-64 overflow-auto rounded-xl border border-border bg-card p-1 shadow-xl">
+                          {areaSuggestions.map((a) => (
+                            <li key={a}>
+                              <button
+                                type="button"
+                                onMouseDown={(e) => e.preventDefault()}
+                                onClick={() => {
+                                  setArea(a);
+                                  setAreaSuggestOpen(false);
+                                }}
+                                className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-foreground/85 transition hover:bg-primary/10 hover:text-foreground"
+                              >
+                                {a}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label htmlFor="name" className="mb-2 block text-sm font-medium">
@@ -282,7 +421,16 @@ function Prosfores() {
                       id="email"
                       type="email"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        e.currentTarget.setCustomValidity("");
+                      }}
+                      onInvalid={(e) => {
+                        e.currentTarget.setCustomValidity(
+                          "Παρακαλώ εισάγετε ένα έγκυρο email (π.χ. onoma@example.gr)."
+                        );
+                      }}
+                      pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
                       placeholder="email@example.com"
                       className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
                     />
