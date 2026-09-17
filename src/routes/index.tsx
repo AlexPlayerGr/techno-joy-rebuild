@@ -380,7 +380,7 @@ function Index() {
               που έχουμε ελέγξει έναν προς έναν. Εσείς αποφασίζετε ήρεμα.
             </p>
 
-            <div className="mt-9 grid gap-2 rounded-2xl border border-white/10 bg-surface p-2 sm:grid-cols-[1.8fr_0.55fr_auto]">
+            <div className="mt-9 grid gap-2 rounded-2xl border border-white/10 bg-surface p-2 sm:grid-cols-[1.2fr_1fr_auto]">
               <div
                 className="relative"
                 onBlur={(e) => {
