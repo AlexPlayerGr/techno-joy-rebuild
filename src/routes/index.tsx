@@ -471,7 +471,7 @@ function Index() {
                   aria-label="Περιοχή"
                   autoComplete="off"
                   placeholder="Περιοχή;"
-                  className="h-12 w-full rounded-xl border border-white/10 bg-white/5 px-2 text-sm text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+                  className="h-12 w-full rounded-xl border border-white/10 bg-white/5 px-2 pr-8 text-sm text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
                 />
                 {area && (
                   <button
