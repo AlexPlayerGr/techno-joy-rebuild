@@ -317,6 +317,12 @@ function Index() {
     );
   };
 
+  const selectOther = () => {
+    clearService();
+    document.getElementById("request")?.scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => serviceRef.current?.focus(), 600);
+  };
+
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
       {/* HEADER */}
