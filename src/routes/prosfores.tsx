@@ -421,7 +421,16 @@ function Prosfores() {
                       id="email"
                       type="email"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        e.currentTarget.setCustomValidity("");
+                      }}
+                      onInvalid={(e) => {
+                        e.currentTarget.setCustomValidity(
+                          "Παρακαλώ εισάγετε ένα έγκυρο email (π.χ. onoma@example.gr)."
+                        );
+                      }}
+                      pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
                       placeholder="email@example.com"
                       className="h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
                     />
