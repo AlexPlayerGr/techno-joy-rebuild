@@ -77,14 +77,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "24oresmastoremata — Τεχνικοί & Μαστορέματα στην Αττική" },
+      { name: "description", content: "Εξειδικευμένοι τεχνικοί σε όλη την Αττική: ηλεκτρολόγοι, υδραυλικοί, ελαιοχρωματιστές, τζάμια, αλουμινά και πολλά ακόμη. Ζητήστε δωρεάν προσφορά — απάντηση σε 23 λεπτά." },
+      { name: "author", content: "24oresmastoremata" },
+      { property: "og:site_name", content: "24oresmastoremata" },
+      { property: "og:title", content: "24oresmastoremata — Τεχνικοί & Μαστορέματα στην Αττική" },
+      { property: "og:description", content: "Εξειδικευμένοι τεχνικοί σε όλη την Αττική. Ζητήστε δωρεάν προσφορά — απάντηση σε 23 λεπτά." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
