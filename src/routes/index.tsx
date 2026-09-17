@@ -243,16 +243,38 @@ function ServiceCloud({ onSelect }: { onSelect: (label: string) => void }) {
 const normalize = (v: string) =>
   v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
+const areas = [
+  "Αθήνα", "Βύρωνας", "Γαλάτσι", "Δάφνη - Υμηττός", "Ζωγράφου", "Ηλιούπολη",
+  "Καισαριανή", "Νέα Φιλαδέλφεια", "Νέα Χαλκηδόνα", "Αγία Παρασκευή",
+  "Αμαρούσιο", "Μαρούσι", "Βριλήσσια", "Ηράκλειο", "Κηφισιά", "Λυκόβρυση",
+  "Πεύκη", "Μεταμόρφωση", "Νέα Ιωνία", "Παπάγου", "Χολαργός", "Πεντέλη",
+  "Φιλοθέη", "Ψυχικό", "Χαλάνδρι", "Άγιος Δημήτριος", "Άλιμος", "Γλυφάδα",
+  "Ελληνικό", "Αργυρούπολη", "Καλλιθέα", "Μοσχάτο - Ταύρος", "Νέα Σμύρνη",
+  "Παλαιό Φάληρο", "Αγία Βαρβάρα", "Άγιοι Ανάργυροι", "Καματερό",
+  "Αιγάλεω", "Ίλιον", "Περιστέρι", "Πετρούπολη", "Χαϊδάρι", "Πειραιάς",
+  "Κερατσίνι", "Δραπετσώνα", "Κορυδαλλός", "Νίκαια", "Άγιος Ιωάννης Ρέντης",
+  "Πέραμα", "Αχαρνές", "Μενίδι", "Βάρη", "Βούλα", "Βουλιαγμένη",
+  "Διόνυσος", "Κρωπία", "Κορωπί", "Λαυρεωτική", "Μαραθώνας",
+  "Μαρκόπουλο Μεσογαίας", "Παιανία", "Παλλήνη", "Ραφήνα", "Πικέρμι",
+  "Σαρωνικός", "Σπάτα", "Αρτέμιδα", "Ωρωπός", "Ασπρόπυργος", "Ελευσίνα",
+  "Μάνδρα - Ειδυλλία", "Μέγαρα", "Φυλή", "Άνω Λιόσια", "Ζεφύρι", "Χασιά",
+];
+
 function Index() {
   const [service, setService] = useState<string>("");
   const [area, setArea] = useState<string>("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [suggestOpen, setSuggestOpen] = useState(false);
+  const [areaSuggestOpen, setAreaSuggestOpen] = useState(false);
   const serviceRef = useRef<HTMLTextAreaElement>(null);
   const navigate = useNavigate();
 
   const suggestions = services
     .filter((s) => !service.trim() || normalize(s.label).includes(normalize(service.trim())))
+    .slice(0, 6);
+
+  const areaSuggestions = areas
+    .filter((a) => !area.trim() || normalize(a).includes(normalize(area.trim())))
     .slice(0, 6);
 
 
