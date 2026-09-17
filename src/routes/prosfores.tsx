@@ -420,6 +420,7 @@ function Prosfores() {
                     <input
                       id="email"
                       type="email"
+                      required
                       value={email}
                       onChange={(e) => {
                         setEmail(e.target.value);
@@ -442,6 +443,7 @@ function Prosfores() {
                     <textarea
                       id="notes"
                       rows={4}
+                      required
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Περιγράψτε όσο πιο αναλυτικά μπορείτε την εργασία που χρειάζεστε..."
