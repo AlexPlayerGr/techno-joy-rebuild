@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import {
   Accordion,
@@ -301,7 +301,7 @@ function Index() {
   const [areaSuggestOpen, setAreaSuggestOpen] = useState(false);
   const serviceRef = useRef<HTMLTextAreaElement>(null);
   const [formError, setFormError] = useState("");
-  const navigate = useNavigate();
+  
 
   const handleRequestSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
