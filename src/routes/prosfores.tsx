@@ -81,6 +81,16 @@ function Prosfores() {
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [serviceSuggestOpen, setServiceSuggestOpen] = useState(false);
+  const [areaSuggestOpen, setAreaSuggestOpen] = useState(false);
+
+  const serviceSuggestions = SERVICE_OPTIONS
+    .filter((s) => !service.trim() || normalize(s).includes(normalize(service.trim())))
+    .slice(0, 6);
+
+  const areaSuggestions = AREA_OPTIONS
+    .filter((a) => !area.trim() || normalize(a).includes(normalize(area.trim())))
+    .slice(0, 6);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
