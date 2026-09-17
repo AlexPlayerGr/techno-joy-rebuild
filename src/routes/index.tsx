@@ -447,14 +447,65 @@ function Index() {
                 )}
               </div>
 
-              <input
-                type="text"
-                value={area}
-                onChange={(e) => setArea(e.target.value)}
-                aria-label="Περιοχή"
-                placeholder="Περιοχή;"
-                className="h-12 w-full rounded-xl border border-white/10 bg-white/5 px-2 text-sm text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
-              />
+              <div
+                className="relative"
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node)) setAreaSuggestOpen(false);
+                }}
+              >
+                <input
+                  type="text"
+                  value={area}
+                  onChange={(e) => {
+                    setArea(e.target.value);
+                    setAreaSuggestOpen(true);
+                  }}
+                  onFocus={() => setAreaSuggestOpen(true)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") setAreaSuggestOpen(false);
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      setAreaSuggestOpen(false);
+                    }
+                  }}
+                  aria-label="Περιοχή"
+                  autoComplete="off"
+                  placeholder="Περιοχή;"
+                  className="h-12 w-full rounded-xl border border-white/10 bg-white/5 px-2 text-sm text-ink-foreground placeholder:text-ink-foreground/45 focus:border-primary focus:outline-none"
+                />
+                {area && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setArea("");
+                      setAreaSuggestOpen(false);
+                    }}
+                    aria-label="Καθαρισμός περιοχής"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-ink-foreground/50 transition hover:bg-white/10 hover:text-ink-foreground"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+                {areaSuggestOpen && areaSuggestions.length > 0 && (
+                  <ul className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 max-h-64 overflow-auto rounded-xl border border-white/10 bg-surface p-1 shadow-xl">
+                    {areaSuggestions.map((a) => (
+                      <li key={a}>
+                        <button
+                          type="button"
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => {
+                            setArea(a);
+                            setAreaSuggestOpen(false);
+                          }}
+                          className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-ink-foreground/85 transition hover:bg-primary/10 hover:text-ink-foreground"
+                        >
+                          {a}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={() => {
