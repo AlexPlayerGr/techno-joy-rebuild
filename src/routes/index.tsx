@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -300,7 +300,23 @@ function Index() {
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [areaSuggestOpen, setAreaSuggestOpen] = useState(false);
   const serviceRef = useRef<HTMLTextAreaElement>(null);
+  const [formError, setFormError] = useState("");
   const navigate = useNavigate();
+
+  const handleRequestSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const s = service.trim();
+    if (!s) {
+      setFormError("Συμπληρώστε τι είδους εργασία χρειάζεστε για να συνεχίσουμε.");
+      serviceRef.current?.focus();
+      return;
+    }
+    setFormError("");
+    const params = new URLSearchParams();
+    params.set("service", s);
+    if (area.trim()) params.set("area", area.trim());
+    window.location.href = `/prosfores?${params.toString()}`;
+  };
 
   const suggestions = services
     .filter((s) => !service.trim() || normalize(s.label).includes(normalize(service.trim())))
@@ -419,7 +435,11 @@ function Index() {
               που έχουμε ελέγξει έναν προς έναν. Εσείς αποφασίζετε ήρεμα.
             </p>
 
-            <div className="mt-9 grid gap-2 rounded-2xl border border-white/10 bg-surface p-2 sm:grid-cols-[2fr_1fr_auto]">
+            <form
+              className="mt-9 grid gap-2 rounded-2xl border border-white/10 bg-surface p-2 sm:grid-cols-[2fr_1fr_auto]"
+              onSubmit={handleRequestSubmit}
+              noValidate
+            >
               <div
                 className="relative"
                 onBlur={(e) => {
@@ -440,6 +460,7 @@ function Index() {
                     if (e.key === "Enter") {
                       e.preventDefault();
                       setSuggestOpen(false);
+                      e.currentTarget.form?.requestSubmit();
                     }
                   }}
                   aria-label="Είδος εργασίας"
@@ -546,24 +567,17 @@ function Index() {
                 )}
               </div>
               <button
-                type="button"
-                onClick={() => {
-                  const serviceEl = document.querySelector<HTMLTextAreaElement | HTMLInputElement>("[aria-label='Είδος εργασίας']");
-                  const areaEl = document.querySelector<HTMLInputElement>("[aria-label='Περιοχή']");
-                  const chipEl = document.querySelector("[data-service-chip] span");
-                  const currentService = chipEl?.textContent?.trim() ?? serviceEl?.value?.trim() ?? "";
-                  const currentArea = areaEl?.value?.trim() ?? "";
-                  const params = new URLSearchParams();
-                  if (currentService) params.set("service", currentService);
-                  if (currentArea) params.set("area", currentArea);
-                  const query = params.toString();
-                  window.location.href = `/prosfores${query ? `?${query}` : ""}`;
-                }}
+                type="submit"
                 className="inline-flex h-12 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
               >
                 Προσφορές <ArrowRight className="h-3.5 w-3.5" />
               </button>
-            </div>
+            </form>
+            {formError && (
+              <p className="mt-2 text-sm text-destructive" role="alert">
+                {formError}
+              </p>
+            )}
             <p className="mt-3 text-sm text-ink-foreground/60">
               Προτιμάτε να μιλήσετε;     
               <a href="tel:6934019617" className="font-medium text-ink-foreground transition hover:text-primary">
