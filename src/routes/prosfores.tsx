@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, BadgeCheck, Menu, Phone, Wrench, X } from "lucide-react";
 
 const SERVICE_OPTIONS = [
