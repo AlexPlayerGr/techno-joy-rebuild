@@ -33,6 +33,39 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "@id": "https://24oresmastoremata.gr/#business",
+          name: "24oresmastoremata",
+          url: "https://24oresmastoremata.gr",
+          telephone: "+306934019617",
+          email: "info@24oresmastoremata.gr",
+          description:
+            "Πλατφόρμα εύρεσης ελεγμένων τεχνικών σε όλη την Αττική: ηλεκτρολογικά, υδραυλικά, αλουμινοκατασκευές, ανακαινίσεις και άλλες υπηρεσίες.",
+          areaServed: { "@type": "AdministrativeArea", name: "Αττική, Ελλάδα" },
+          makesOffer: services.map((s) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: s.label },
+          })),
+        }),
+      },
+    ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
