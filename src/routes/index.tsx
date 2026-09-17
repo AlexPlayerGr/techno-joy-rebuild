@@ -532,7 +532,7 @@ function Index() {
               </button>
             </div>
             <p className="mt-3 text-sm text-ink-foreground/60">
-              Προτιμάτε να μιλήσετε;  
+              Προτιμάτε να μιλήσετε;     
               <a href="tel:6934019617" className="font-medium text-ink-foreground transition hover:text-primary">
                   Καλέστε μας στο 6934019617
               </a>
