@@ -96,6 +96,20 @@ const services = [
   { icon: Construction, label: "Αλουμινοκατασκευές" },
 ];
 
+// Υπηρεσίες που έχουν δική τους σελίδα ειδικότητας
+const serviceLinks: Record<string, "/aloyminas-athina" | "/rola-athina" | "/garazoportes-athina" | "/ilektrologo-athina" | "/ydravlikos-athina" | "/elaiochromatismoi-athina" | "/thermoprosopsi-athina" | "/patomata-plakakia-athina" | "/monoseis-athina" | "/aloyminokataskeves-athina"> = {
+  "Αλουμινάς": "/aloyminas-athina",
+  "Ρολά": "/rola-athina",
+  "Γκαραζόπορτες": "/garazoportes-athina",
+  "Ηλεκτρολογικά": "/ilektrologo-athina",
+  "Υδραυλικά": "/ydravlikos-athina",
+  "Ελαιοχρωματισμοί": "/elaiochromatismoi-athina",
+  "Θερμοπρόσοψη": "/thermoprosopsi-athina",
+  "Πατωματζήδες - πλακάκια": "/patomata-plakakia-athina",
+  "Μονώσεις": "/monoseis-athina",
+  "Αλουμινοκατασκευές": "/aloyminokataskeves-athina",
+};
+
 const stats = [
   { value: "23′", label: "μέση απόκριση" },
   { value: "41.000+", label: "ολοκληρωμένες εργασίες" },
@@ -665,25 +679,36 @@ function Index() {
 
           <div className="mt-14 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
             {services.map(({ icon: Icon, label }) => (
-              <button
-                key={label}
-                type="button"
-                onClick={() => selectService(label)}
-                className={`group flex items-center gap-2.5 rounded-xl border bg-card px-3 py-3 text-left transition hover:border-primary/40 hover:shadow-md sm:gap-4 sm:px-5 sm:py-4 ${
-                  service === label
-                    ? "border-primary/60 ring-1 ring-primary/30"
-                    : "border-border"
-                }`}
-              >
-                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition sm:h-10 sm:w-10 ${
-                  service === label
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-accent text-primary group-hover:bg-primary group-hover:text-primary-foreground"
-                }`}>
-                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.7} />
-                </span>
-                <span className="min-w-0 flex-1 break-words text-xs font-medium leading-snug text-foreground sm:text-sm">{label}</span>
-              </button>
+              <div key={label} className="relative">
+                <button
+                  type="button"
+                  onClick={() => selectService(label)}
+                  className={`group flex w-full items-center gap-2.5 rounded-xl border bg-card px-3 py-3 text-left transition hover:border-primary/40 hover:shadow-md sm:gap-4 sm:px-5 sm:py-4 ${
+                    serviceLinks[label] ? "pb-7 sm:pb-8" : ""
+                  } ${
+                    service === label
+                      ? "border-primary/60 ring-1 ring-primary/30"
+                      : "border-border"
+                  }`}
+                >
+                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition sm:h-10 sm:w-10 ${
+                    service === label
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-accent text-primary group-hover:bg-primary group-hover:text-primary-foreground"
+                  }`}>
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.7} />
+                  </span>
+                  <span className="min-w-0 flex-1 break-words text-xs font-medium leading-snug text-foreground sm:text-sm">{label}</span>
+                </button>
+                {serviceLinks[label] && (
+                  <Link
+                    to={serviceLinks[label]}
+                    className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-center rounded-b-xl bg-primary/[0.06] py-1 text-[10px] font-medium text-primary transition hover:bg-primary/15 sm:text-[11px]"
+                  >
+                    Δείτε περισσότερα →
+                  </Link>
+                )}
+              </div>
             ))}
             <button
               type="button"
