@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   Menu, X, Phone, Mail, MapPin, ArrowRight, ArrowLeft, ShieldCheck, BadgeCheck,
   Receipt, Clock, Plug, Zap, Lightbulb, Fan, Wrench, Star, Search, MessageSquareQuote,
@@ -64,7 +65,7 @@ export const Route = createFileRoute("/ilektrologo-athina")({
           })),
         }),
       },
-ecris    ],
+    ],
   }),
   component: IlektrologoAthina,
 });
