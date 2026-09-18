@@ -3,7 +3,7 @@ import { useState } from "react";
 import {
   Menu, X, Phone, Mail, MapPin, ArrowRight, ArrowLeft, ShieldCheck, BadgeCheck,
   Receipt, Clock, Plug, Zap, Lightbulb, Fan, Wrench, Star, Search, MessageSquareQuote,
-  Snowflake, Flame, BatteryCharging, Cable, Building2,
+  Snowflake, Flame, BatteryCharging, Cable, Building2, Sparkles,
 } from "lucide-react";
 import {
   Accordion,
