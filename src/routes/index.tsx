@@ -96,6 +96,20 @@ const services = [
   { icon: Construction, label: "Αλουμινοκατασκευές" },
 ];
 
+// Υπηρεσίες που έχουν δική τους σελίδα ειδικότητας
+const serviceLinks: Record<string, "/aloyminas-athina" | "/rola-athina" | "/garazoportes-athina" | "/ilektrologo-athina" | "/ydravlikos-athina" | "/elaiochromatismoi-athina" | "/thermoprosopsi-athina" | "/patomata-plakakia-athina" | "/monoseis-athina" | "/aloyminokataskeves-athina"> = {
+  "Αλουμινάς": "/aloyminas-athina",
+  "Ρολά": "/rola-athina",
+  "Γκαραζόπορτες": "/garazoportes-athina",
+  "Ηλεκτρολογικά": "/ilektrologo-athina",
+  "Υδραυλικά": "/ydravlikos-athina",
+  "Ελαιοχρωματισμοί": "/elaiochromatismoi-athina",
+  "Θερμοπρόσοψη": "/thermoprosopsi-athina",
+  "Πατωματζήδες - πλακάκια": "/patomata-plakakia-athina",
+  "Μονώσεις": "/monoseis-athina",
+  "Αλουμινοκατασκευές": "/aloyminokataskeves-athina",
+};
+
 const stats = [
   { value: "23′", label: "μέση απόκριση" },
   { value: "41.000+", label: "ολοκληρωμένες εργασίες" },
