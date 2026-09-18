@@ -832,20 +832,22 @@ function Index() {
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">ΔΗΜΟΦΙΛΗ</h3>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-              <li>
-                <Link to="/ilektrologo-athina" className="transition hover:text-primary">
-                  Ηλεκτρολόγοι Αθήνα
-                </Link>
-              </li>
-              {services.slice(0, 5).map((s) => (
-                <li key={s.label}>
-                  <button
-                    type="button"
-                    onClick={() => selectService(s.label)}
-                    className="transition hover:text-primary"
-                  >
-                    {s.label}
-                  </button>
+              {[
+                { to: "/ilektrologo-athina", label: "Ηλεκτρολόγοι Αθήνα" },
+                { to: "/ydravlikos-athina", label: "Υδραυλικοί Αθήνα" },
+                { to: "/aloyminas-athina", label: "Αλουμινάς Αθήνα" },
+                { to: "/rola-athina", label: "Ρολά Αθήνα" },
+                { to: "/garazoportes-athina", label: "Γκαραζόπορτες Αθήνα" },
+                { to: "/elaiochromatismoi-athina", label: "Ελαιοχρωματισμοί Αθήνα" },
+                { to: "/thermoprosopsi-athina", label: "Θερμοπρόσοψη Αθήνα" },
+                { to: "/patomata-plakakia-athina", label: "Πατώματα & πλακάκια Αθήνα" },
+                { to: "/monoseis-athina", label: "Μονώσεις Αθήνα" },
+                { to: "/aloyminokataskeves-athina", label: "Αλουμινοκατασκευές Αθήνα" },
+              ].map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="transition hover:text-primary">
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>
