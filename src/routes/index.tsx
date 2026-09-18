@@ -832,6 +832,11 @@ function Index() {
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">ΔΗΜΟΦΙΛΗ</h3>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+              <li>
+                <Link to="/ilektrologo-athina" className="transition hover:text-primary">
+                  Ηλεκτρολόγοι Αθήνα
+                </Link>
+              </li>
               {services.slice(0, 5).map((s) => (
                 <li key={s.label}>
                   <button
