@@ -485,5 +485,3 @@ function IlektrologoAthina() {
     </div>
   );
 }
-
-import { useState } from "react";
