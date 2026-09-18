@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SinergatisRouteImport } from './routes/sinergatis'
 import { Route as ProsforesRouteImport } from './routes/prosfores'
+import { Route as IlektrologoAthinaRouteImport } from './routes/ilektrologo-athina'
 import { Route as IndexRouteImport } from './routes/index'
 
 const SinergatisRoute = SinergatisRouteImport.update({
@@ -23,6 +24,11 @@ const ProsforesRoute = ProsforesRouteImport.update({
   path: '/prosfores',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IlektrologoAthinaRoute = IlektrologoAthinaRouteImport.update({
+  id: '/ilektrologo-athina',
+  path: '/ilektrologo-athina',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -31,30 +37,34 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ilektrologo-athina': typeof IlektrologoAthinaRoute
   '/prosfores': typeof ProsforesRoute
   '/sinergatis': typeof SinergatisRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ilektrologo-athina': typeof IlektrologoAthinaRoute
   '/prosfores': typeof ProsforesRoute
   '/sinergatis': typeof SinergatisRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ilektrologo-athina': typeof IlektrologoAthinaRoute
   '/prosfores': typeof ProsforesRoute
   '/sinergatis': typeof SinergatisRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/prosfores' | '/sinergatis'
+  fullPaths: '/' | '/ilektrologo-athina' | '/prosfores' | '/sinergatis'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/prosfores' | '/sinergatis'
-  id: '__root__' | '/' | '/prosfores' | '/sinergatis'
+  to: '/' | '/ilektrologo-athina' | '/prosfores' | '/sinergatis'
+  id: '__root__' | '/' | '/ilektrologo-athina' | '/prosfores' | '/sinergatis'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  IlektrologoAthinaRoute: typeof IlektrologoAthinaRoute
   ProsforesRoute: typeof ProsforesRoute
   SinergatisRoute: typeof SinergatisRoute
 }
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProsforesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ilektrologo-athina': {
+      id: '/ilektrologo-athina'
+      path: '/ilektrologo-athina'
+      fullPath: '/ilektrologo-athina'
+      preLoaderRoute: typeof IlektrologoAthinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  IlektrologoAthinaRoute: IlektrologoAthinaRoute,
   ProsforesRoute: ProsforesRoute,
   SinergatisRoute: SinergatisRoute,
 }
