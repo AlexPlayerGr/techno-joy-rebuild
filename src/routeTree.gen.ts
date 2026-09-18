@@ -9,14 +9,38 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as YdravlikosAthinaRouteImport } from './routes/ydravlikos-athina'
+import { Route as ThermoprosopsiAthinaRouteImport } from './routes/thermoprosopsi-athina'
 import { Route as SinergatisRouteImport } from './routes/sinergatis'
+import { Route as RolaAthinaRouteImport } from './routes/rola-athina'
 import { Route as ProsforesRouteImport } from './routes/prosfores'
+import { Route as PatomataPlakakiaAthinaRouteImport } from './routes/patomata-plakakia-athina'
+import { Route as MonoseisAthinaRouteImport } from './routes/monoseis-athina'
 import { Route as IlektrologoAthinaRouteImport } from './routes/ilektrologo-athina'
+import { Route as GarazoportesAthinaRouteImport } from './routes/garazoportes-athina'
+import { Route as ElaiochromatismoiAthinaRouteImport } from './routes/elaiochromatismoi-athina'
+import { Route as AloyminokataskevesAthinaRouteImport } from './routes/aloyminokataskeves-athina'
+import { Route as AloyminasAthinaRouteImport } from './routes/aloyminas-athina'
 import { Route as IndexRouteImport } from './routes/index'
 
+const YdravlikosAthinaRoute = YdravlikosAthinaRouteImport.update({
+  id: '/ydravlikos-athina',
+  path: '/ydravlikos-athina',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThermoprosopsiAthinaRoute = ThermoprosopsiAthinaRouteImport.update({
+  id: '/thermoprosopsi-athina',
+  path: '/thermoprosopsi-athina',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SinergatisRoute = SinergatisRouteImport.update({
   id: '/sinergatis',
   path: '/sinergatis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RolaAthinaRoute = RolaAthinaRouteImport.update({
+  id: '/rola-athina',
+  path: '/rola-athina',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProsforesRoute = ProsforesRouteImport.update({
@@ -24,9 +48,40 @@ const ProsforesRoute = ProsforesRouteImport.update({
   path: '/prosfores',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PatomataPlakakiaAthinaRoute = PatomataPlakakiaAthinaRouteImport.update({
+  id: '/patomata-plakakia-athina',
+  path: '/patomata-plakakia-athina',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MonoseisAthinaRoute = MonoseisAthinaRouteImport.update({
+  id: '/monoseis-athina',
+  path: '/monoseis-athina',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IlektrologoAthinaRoute = IlektrologoAthinaRouteImport.update({
   id: '/ilektrologo-athina',
   path: '/ilektrologo-athina',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GarazoportesAthinaRoute = GarazoportesAthinaRouteImport.update({
+  id: '/garazoportes-athina',
+  path: '/garazoportes-athina',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElaiochromatismoiAthinaRoute = ElaiochromatismoiAthinaRouteImport.update({
+  id: '/elaiochromatismoi-athina',
+  path: '/elaiochromatismoi-athina',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AloyminokataskevesAthinaRoute =
+  AloyminokataskevesAthinaRouteImport.update({
+    id: '/aloyminokataskeves-athina',
+    path: '/aloyminokataskeves-athina',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AloyminasAthinaRoute = AloyminasAthinaRouteImport.update({
+  id: '/aloyminas-athina',
+  path: '/aloyminas-athina',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -37,45 +92,142 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aloyminas-athina': typeof AloyminasAthinaRoute
+  '/aloyminokataskeves-athina': typeof AloyminokataskevesAthinaRoute
+  '/elaiochromatismoi-athina': typeof ElaiochromatismoiAthinaRoute
+  '/garazoportes-athina': typeof GarazoportesAthinaRoute
   '/ilektrologo-athina': typeof IlektrologoAthinaRoute
+  '/monoseis-athina': typeof MonoseisAthinaRoute
+  '/patomata-plakakia-athina': typeof PatomataPlakakiaAthinaRoute
   '/prosfores': typeof ProsforesRoute
+  '/rola-athina': typeof RolaAthinaRoute
   '/sinergatis': typeof SinergatisRoute
+  '/thermoprosopsi-athina': typeof ThermoprosopsiAthinaRoute
+  '/ydravlikos-athina': typeof YdravlikosAthinaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aloyminas-athina': typeof AloyminasAthinaRoute
+  '/aloyminokataskeves-athina': typeof AloyminokataskevesAthinaRoute
+  '/elaiochromatismoi-athina': typeof ElaiochromatismoiAthinaRoute
+  '/garazoportes-athina': typeof GarazoportesAthinaRoute
   '/ilektrologo-athina': typeof IlektrologoAthinaRoute
+  '/monoseis-athina': typeof MonoseisAthinaRoute
+  '/patomata-plakakia-athina': typeof PatomataPlakakiaAthinaRoute
   '/prosfores': typeof ProsforesRoute
+  '/rola-athina': typeof RolaAthinaRoute
   '/sinergatis': typeof SinergatisRoute
+  '/thermoprosopsi-athina': typeof ThermoprosopsiAthinaRoute
+  '/ydravlikos-athina': typeof YdravlikosAthinaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aloyminas-athina': typeof AloyminasAthinaRoute
+  '/aloyminokataskeves-athina': typeof AloyminokataskevesAthinaRoute
+  '/elaiochromatismoi-athina': typeof ElaiochromatismoiAthinaRoute
+  '/garazoportes-athina': typeof GarazoportesAthinaRoute
   '/ilektrologo-athina': typeof IlektrologoAthinaRoute
+  '/monoseis-athina': typeof MonoseisAthinaRoute
+  '/patomata-plakakia-athina': typeof PatomataPlakakiaAthinaRoute
   '/prosfores': typeof ProsforesRoute
+  '/rola-athina': typeof RolaAthinaRoute
   '/sinergatis': typeof SinergatisRoute
+  '/thermoprosopsi-athina': typeof ThermoprosopsiAthinaRoute
+  '/ydravlikos-athina': typeof YdravlikosAthinaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ilektrologo-athina' | '/prosfores' | '/sinergatis'
+  fullPaths:
+    | '/'
+    | '/aloyminas-athina'
+    | '/aloyminokataskeves-athina'
+    | '/elaiochromatismoi-athina'
+    | '/garazoportes-athina'
+    | '/ilektrologo-athina'
+    | '/monoseis-athina'
+    | '/patomata-plakakia-athina'
+    | '/prosfores'
+    | '/rola-athina'
+    | '/sinergatis'
+    | '/thermoprosopsi-athina'
+    | '/ydravlikos-athina'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ilektrologo-athina' | '/prosfores' | '/sinergatis'
-  id: '__root__' | '/' | '/ilektrologo-athina' | '/prosfores' | '/sinergatis'
+  to:
+    | '/'
+    | '/aloyminas-athina'
+    | '/aloyminokataskeves-athina'
+    | '/elaiochromatismoi-athina'
+    | '/garazoportes-athina'
+    | '/ilektrologo-athina'
+    | '/monoseis-athina'
+    | '/patomata-plakakia-athina'
+    | '/prosfores'
+    | '/rola-athina'
+    | '/sinergatis'
+    | '/thermoprosopsi-athina'
+    | '/ydravlikos-athina'
+  id:
+    | '__root__'
+    | '/'
+    | '/aloyminas-athina'
+    | '/aloyminokataskeves-athina'
+    | '/elaiochromatismoi-athina'
+    | '/garazoportes-athina'
+    | '/ilektrologo-athina'
+    | '/monoseis-athina'
+    | '/patomata-plakakia-athina'
+    | '/prosfores'
+    | '/rola-athina'
+    | '/sinergatis'
+    | '/thermoprosopsi-athina'
+    | '/ydravlikos-athina'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AloyminasAthinaRoute: typeof AloyminasAthinaRoute
+  AloyminokataskevesAthinaRoute: typeof AloyminokataskevesAthinaRoute
+  ElaiochromatismoiAthinaRoute: typeof ElaiochromatismoiAthinaRoute
+  GarazoportesAthinaRoute: typeof GarazoportesAthinaRoute
   IlektrologoAthinaRoute: typeof IlektrologoAthinaRoute
+  MonoseisAthinaRoute: typeof MonoseisAthinaRoute
+  PatomataPlakakiaAthinaRoute: typeof PatomataPlakakiaAthinaRoute
   ProsforesRoute: typeof ProsforesRoute
+  RolaAthinaRoute: typeof RolaAthinaRoute
   SinergatisRoute: typeof SinergatisRoute
+  ThermoprosopsiAthinaRoute: typeof ThermoprosopsiAthinaRoute
+  YdravlikosAthinaRoute: typeof YdravlikosAthinaRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/ydravlikos-athina': {
+      id: '/ydravlikos-athina'
+      path: '/ydravlikos-athina'
+      fullPath: '/ydravlikos-athina'
+      preLoaderRoute: typeof YdravlikosAthinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thermoprosopsi-athina': {
+      id: '/thermoprosopsi-athina'
+      path: '/thermoprosopsi-athina'
+      fullPath: '/thermoprosopsi-athina'
+      preLoaderRoute: typeof ThermoprosopsiAthinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sinergatis': {
       id: '/sinergatis'
       path: '/sinergatis'
       fullPath: '/sinergatis'
       preLoaderRoute: typeof SinergatisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rola-athina': {
+      id: '/rola-athina'
+      path: '/rola-athina'
+      fullPath: '/rola-athina'
+      preLoaderRoute: typeof RolaAthinaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prosfores': {
@@ -85,11 +237,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProsforesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/patomata-plakakia-athina': {
+      id: '/patomata-plakakia-athina'
+      path: '/patomata-plakakia-athina'
+      fullPath: '/patomata-plakakia-athina'
+      preLoaderRoute: typeof PatomataPlakakiaAthinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/monoseis-athina': {
+      id: '/monoseis-athina'
+      path: '/monoseis-athina'
+      fullPath: '/monoseis-athina'
+      preLoaderRoute: typeof MonoseisAthinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ilektrologo-athina': {
       id: '/ilektrologo-athina'
       path: '/ilektrologo-athina'
       fullPath: '/ilektrologo-athina'
       preLoaderRoute: typeof IlektrologoAthinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/garazoportes-athina': {
+      id: '/garazoportes-athina'
+      path: '/garazoportes-athina'
+      fullPath: '/garazoportes-athina'
+      preLoaderRoute: typeof GarazoportesAthinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/elaiochromatismoi-athina': {
+      id: '/elaiochromatismoi-athina'
+      path: '/elaiochromatismoi-athina'
+      fullPath: '/elaiochromatismoi-athina'
+      preLoaderRoute: typeof ElaiochromatismoiAthinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aloyminokataskeves-athina': {
+      id: '/aloyminokataskeves-athina'
+      path: '/aloyminokataskeves-athina'
+      fullPath: '/aloyminokataskeves-athina'
+      preLoaderRoute: typeof AloyminokataskevesAthinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aloyminas-athina': {
+      id: '/aloyminas-athina'
+      path: '/aloyminas-athina'
+      fullPath: '/aloyminas-athina'
+      preLoaderRoute: typeof AloyminasAthinaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -104,9 +298,18 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AloyminasAthinaRoute: AloyminasAthinaRoute,
+  AloyminokataskevesAthinaRoute: AloyminokataskevesAthinaRoute,
+  ElaiochromatismoiAthinaRoute: ElaiochromatismoiAthinaRoute,
+  GarazoportesAthinaRoute: GarazoportesAthinaRoute,
   IlektrologoAthinaRoute: IlektrologoAthinaRoute,
+  MonoseisAthinaRoute: MonoseisAthinaRoute,
+  PatomataPlakakiaAthinaRoute: PatomataPlakakiaAthinaRoute,
   ProsforesRoute: ProsforesRoute,
+  RolaAthinaRoute: RolaAthinaRoute,
   SinergatisRoute: SinergatisRoute,
+  ThermoprosopsiAthinaRoute: ThermoprosopsiAthinaRoute,
+  YdravlikosAthinaRoute: YdravlikosAthinaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
