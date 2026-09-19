@@ -267,17 +267,30 @@ function ServiceCloud({ onSelect }: { onSelect: (label: string) => void }) {
         {featured.map((s, i) => {
           const Icon = s.icon;
           const delay = `${i * 40}ms`;
+          const servicePage = serviceLinks[s.label];
           return (
-            <button
+            <div
               key={s.label}
-              type="button"
-              onClick={() => onSelect(s.label)}
-              className="animate-fade-in-up group flex min-h-[74px] flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 p-2.5 text-center transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10 focus:border-primary/40 focus:bg-primary/10 focus:outline-none sm:min-h-[84px] sm:p-3.5"
+              className="animate-fade-in-up group relative min-h-[74px] rounded-xl border border-white/10 bg-white/5 text-center transition hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/10 sm:min-h-[84px]"
               style={{ animationDelay: delay, opacity: 0 }}
             >
-              <Icon className="h-5 w-5 shrink-0 text-primary" strokeWidth={1.8} />
-              <span className="break-words text-[10px] font-medium leading-[1.15] text-ink-foreground/80 sm:text-[11px]">{s.label}</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => onSelect(s.label)}
+                className={`flex h-full w-full flex-col items-center justify-center gap-1.5 rounded-xl p-2.5 focus:bg-primary/10 focus:outline-none sm:p-3.5 ${servicePage ? "pb-6 sm:pb-7" : ""}`}
+              >
+                <Icon className="h-5 w-5 shrink-0 text-primary" strokeWidth={1.8} />
+                <span className="break-words text-[10px] font-medium leading-[1.15] text-ink-foreground/80 sm:text-[11px]">{s.label}</span>
+              </button>
+              {servicePage && (
+                <Link
+                  to={servicePage}
+                  className="absolute inset-x-1 bottom-1.5 z-10 text-[9px] font-semibold text-primary transition hover:text-primary/80 sm:bottom-2 sm:text-[10px]"
+                >
+                  Δείτε περισσότερα →
+                </Link>
+              )}
+            </div>
           );
         })}
       </div>
