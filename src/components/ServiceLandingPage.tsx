@@ -69,7 +69,7 @@ function Logo() {
 export function ServiceLandingPage({ landing }: { landing: ServiceLanding }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const quoteHref = `/prosfores?service=${encodeURIComponent(landing.service)}&area=${encodeURIComponent("Αθήνα")}`;
+  const quoteHref = `/prosfores?service=${encodeURIComponent(landing.service)}`;
 
   const process = [
     {
