@@ -97,7 +97,7 @@ const process = [
   {
     icon: Search,
     title: "Σας βρίσκουμε ηλεκτρολόγο",
-    body: "Επιλέγουμε ελεγμένο ηλεκτρολόγο της περιοχής σας, διαθέσιμο για τον χρόνο που σας βολεύει.",
+    body: "Επιλέγουμε ελεγμένο ηλεκτρολόγο της περιοχής σας και κλείνετε ραντεβού άμεσα, ακόμη και αυθημερόν.",
   },
   {
     icon: BadgeCheck,
@@ -243,7 +243,7 @@ function IlektrologoAthina() {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-ink-foreground/80">
               <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-              Ελεγμένοι ηλεκτρολόγοι σε όλη την Αττική
+              Ελεγμένοι ηλεκτρολόγοι σε όλη την Αττική • Άμεση διαθεσιμότητα ραντεβού
             </span>
             <h1 className="mt-6 font-display text-3xl leading-[1.1] sm:text-4xl lg:text-5xl">
               Ηλεκτρολόγοι στην Αθήνα, έτοιμοι για κάθε βλάβη και εγκατάσταση.
@@ -413,7 +413,7 @@ function IlektrologoAthina() {
       <section className="bg-ink py-20 text-ink-foreground">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-6 md:flex-row md:items-center">
           <div className="max-w-2xl">
-            <h2 className="font-display text-3xl sm:text-4xl">Χρειάζεστε ηλεκτρολόγο σήμερα;</h2>
+            <h2 className="font-display text-3xl sm:text-4xl">Χρειάζεστε ηλεκτρολόγο σήμερα; Άμεσο ραντεβού.</h2>
             <p className="mt-4 leading-relaxed text-ink-foreground/70">
               Στείλτε το αίτημά σας σε λίγα λεπτά ή καλέστε μας απευθείας — θα αναλάβουμε να
               βρούμε τον κατάλληλο ηλεκτρολόγο για την περιοχή σας.

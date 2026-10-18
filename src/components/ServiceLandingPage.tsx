@@ -80,7 +80,7 @@ export function ServiceLandingPage({ landing }: { landing: ServiceLanding }) {
     {
       icon: Search,
       title: "Σας βρίσκουμε τεχνικό",
-      body: "Επιλέγουμε ελεγμένο τεχνικό της περιοχής σας, διαθέσιμο για τον χρόνο που σας βολεύει.",
+      body: "Επιλέγουμε ελεγμένο τεχνικό της περιοχής σας και κλείνετε ραντεβού άμεσα, ακόμη και αυθημερόν.",
     },
     {
       icon: BadgeCheck,
@@ -149,7 +149,7 @@ export function ServiceLandingPage({ landing }: { landing: ServiceLanding }) {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-ink-foreground/80">
               <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-              {landing.badge}
+              {landing.badge} • Άμεση διαθεσιμότητα ραντεβού
             </span>
             <h1 className="mt-6 font-display text-3xl leading-[1.1] sm:text-4xl lg:text-5xl">
               {landing.h1}
@@ -309,7 +309,7 @@ export function ServiceLandingPage({ landing }: { landing: ServiceLanding }) {
       <section className="bg-ink py-20 text-ink-foreground">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-6 md:flex-row md:items-center">
           <div className="max-w-2xl">
-            <h2 className="font-display text-3xl sm:text-4xl">{landing.ctaTitle}</h2>
+            <h2 className="font-display text-3xl sm:text-4xl">{landing.ctaTitle} Άμεσο ραντεβού.</h2>
             <p className="mt-4 leading-relaxed text-ink-foreground/70">{landing.ctaText}</p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
